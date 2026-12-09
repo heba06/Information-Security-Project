@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University Cybersecurity Audit Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070C18; --bg2:#0C1426; --panel:#0F1A30; --panel2:#13203B; --line:#1E2D4D; --line2:#2A3D63;
+  --ink:#E7EEFB; --ink2:#A7B4CF; --ink3:#6E7E9F;
+  --acc:#22D3EE; --acc2:#818CF8; --accInk:#04212A;
+  --met:#34D399; --metBg:rgba(52,211,153,.12);
+  --gap:#FB7185; --gapBg:rgba(251,113,133,.13);
+  --un:#94A3B8; --unBg:rgba(148,163,184,.12);
+  --hi:#FB7185; --md:#FBBF24; --lo:#60A5FA;
+  --shadow:0 10px 40px -12px rgba(0,0,0,.6);
+  --r:16px;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+[data-theme="light"]{
+  --bg:#F3F6FC; --bg2:#E9EEF8; --panel:#FFFFFF; --panel2:#F6F8FD; --line:#DCE3F0; --line2:#C6D1E6;
+  --ink:#0B1630; --ink2:#43506B; --ink3:#7A869E;
+  --acc:#0891B2; --acc2:#6366F1; --accInk:#FFFFFF;
+  --met:#059669; --metBg:rgba(5,150,105,.10);
+  --gap:#E11D48; --gapBg:rgba(225,29,72,.09);
+  --un:#64748B; --unBg:rgba(100,116,139,.10);
+  --hi:#E11D48; --md:#D97706; --lo:#2563EB;
+  --shadow:0 10px 30px -14px rgba(20,40,90,.25);
+}
+html[lang="ar"]{--font:"IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;min-height:100vh;
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(34,211,238,.13),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(129,140,248,.12),transparent 60%);
+  background-attachment:fixed;transition:background-color .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 55%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 55%)}
+[data-theme="light"] body::before{opacity:.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acc)}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px 80px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 20px -6px var(--acc);flex:none}
+.brand b{display:block;font-size:15px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--ink3);font-size:12px}
+.sp{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:500;transition:.18s}
+.tbtn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.tbtn.icon{width:38px;padding:0;justify-content:center}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;background:var(--panel)}
+.lang button{border:0;background:transparent;height:30px;padding:0 12px;border-radius:8px;font-weight:600;font-size:13px;color:var(--ink2)}
+.lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin:28px 0 22px}
+.hcard{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc);font-weight:600}
+html[lang="ar"] .eyebrow{letter-spacing:0}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(34,211,238,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(34,211,238,0)}}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:12px 0 10px;letter-spacing:-.5px}
+html[lang="ar"] h1{letter-spacing:0;line-height:1.35}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink2);margin:0 0 18px;max-width:560px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:var(--bg2)}
+.tag b{color:var(--ink)}
+.ringbox{display:flex;align-items:center;gap:22px;height:100%}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .val b{font-size:34px;font-family:var(--mono);line-height:1}
+.ring .val span{font-size:11.5px;color:var(--ink3);margin-top:4px}
+.ring circle{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--bg2);text-align:start;transition:.18s;cursor:pointer}
+.kpi:hover{border-color:var(--line2);transform:translateY(-2px)}
+.kpi b{display:block;font-family:var(--mono);font-size:22px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--ink3)}
+.kpi.met b{color:var(--met)} .kpi.gap b{color:var(--gap)} .kpi.un b{color:var(--un)} .kpi.hi b{color:var(--hi)}
+
+/* nav */
+.nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.nav button{border:0;background:transparent;height:40px;padding:0 16px;border-radius:10px;color:var(--ink2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:.18s}
+.nav button:hover{color:var(--ink);background:var(--bg2)}
+.nav button[aria-selected="true"]{background:var(--bg2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.nav .badge{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--gapBg);color:var(--gap)}
+
+/* toolbar */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 40px;outline:none;transition:.18s}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.search svg{position:absolute;inset-inline-start:13px;top:12px;color:var(--ink3)}
+.search kbd{position:absolute;inset-inline-end:10px;top:10px;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:3px;gap:2px}
+.seg button{border:0;background:transparent;height:34px;padding:0 11px;border-radius:9px;font-size:13px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--bg2);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.switch{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:13.5px;font-weight:500;user-select:none}
+.switch .tr{width:38px;height:22px;border-radius:999px;background:var(--line2);position:relative;transition:.2s;flex:none}
+.switch .tr::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch[aria-checked="true"] .tr{background:var(--met)}
+.switch[aria-checked="true"] .tr::after{inset-inline-start:19px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.flabel{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+html[lang="ar"] .flabel{letter-spacing:0}
+.clear{border:0;background:none;color:var(--acc);font-size:13px;font-weight:600;padding:6px}
+
+/* domain tabs */
+.domains{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.dom{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px;text-align:start;transition:.2s;position:relative;overflow:hidden}
+.dom:hover{transform:translateY(-2px);border-color:var(--line2)}
+.dom[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,238,.13)}
+.dom .h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dom .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:var(--acc);flex:none}
+.dom b{font-size:13.5px;line-height:1.3;display:block}
+.dom small{font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+.bar{height:7px;border-radius:999px;background:var(--bg2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar .m{background:var(--met)} .bar .g{background:var(--gap)}
+
+/* section */
+.sec{margin-bottom:22px}
+.sech{display:flex;align-items:center;gap:12px;margin:6px 0 12px;cursor:pointer;user-select:none;border:0;background:none;width:100%;padding:0;text-align:start}
+.sech h2{font-size:17px;margin:0}
+.sech .n{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.sech .ln{flex:1;height:1px;background:var(--line)}
+.sech .chev{transition:.2s;color:var(--ink3)}
+.sec.closed .chev{transform:rotate(-90deg)}
+html[dir="rtl"] .sec.closed .chev{transform:rotate(90deg)}
+.sec.closed .list{display:none}
+.list{display:grid;gap:10px}
+
+/* card */
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:16px 16px 14px;position:relative;transition:border-color .2s,transform .2s,box-shadow .2s,opacity .35s,max-height .4s,padding .4s,margin .4s;max-height:600px;overflow:hidden}
+.card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--un);opacity:.5;transition:.2s}
+.card:hover{border-color:var(--line2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.card.s-M::before{background:var(--met);opacity:1} .card.s-G::before{background:var(--gap);opacity:1}
+.card.s-M{background:linear-gradient(90deg,var(--metBg),var(--panel) 40%)}
+.card.s-G{background:linear-gradient(90deg,var(--gapBg),var(--panel) 40%)}
+html[dir="rtl"] .card.s-M{background:linear-gradient(270deg,var(--metBg),var(--panel) 40%)}
+html[dir="rtl"] .card.s-G{background:linear-gradient(270deg,var(--gapBg),var(--panel) 40%)}
+.card.leaving{opacity:0;transform:translateX(30px) scale(.98);max-height:0;padding-block:0;margin-block:-5px;border-color:transparent}
+html[dir="rtl"] .card.leaving{transform:translateX(-30px) scale(.98)}
+.card.flash{animation:flash 1.2s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}100%{box-shadow:0 0 0 14px rgba(34,211,238,0)}}
+.qid{font-family:var(--mono);font-weight:700;font-size:12.5px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);color:var(--ink2)}
+.card.s-M .qid{color:var(--met);border-color:color-mix(in srgb,var(--met) 40%,transparent)}
+.card.s-G .qid{color:var(--gap);border-color:color-mix(in srgb,var(--gap) 40%,transparent)}
+.q{font-size:15.5px;font-weight:500;margin:1px 0 10px;cursor:pointer}
+.q:hover{color:var(--acc)}
+.meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink2);white-space:nowrap}
+.pill.H{color:var(--hi);border-color:color-mix(in srgb,var(--hi) 35%,transparent);background:color-mix(in srgb,var(--hi) 10%,transparent)}
+.pill.M{color:var(--md);border-color:color-mix(in srgb,var(--md) 35%,transparent);background:color-mix(in srgb,var(--md) 10%,transparent)}
+.pill.L{color:var(--lo);border-color:color-mix(in srgb,var(--lo) 35%,transparent);background:color-mix(in srgb,var(--lo) 10%,transparent)}
+.ctl{font-family:var(--mono);font-size:11.5px;font-weight:500;padding:3px 8px;border-radius:7px;background:var(--bg2);border:1px dashed var(--line2);color:var(--ink2);text-decoration:none;cursor:help;transition:.15s}
+.ctl:hover{border-style:solid;border-color:var(--acc);color:var(--acc)}
+.why{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--acc);border:0;background:none;padding:3px 4px;font-weight:600;cursor:help}
+.term{border-bottom:1.5px dotted var(--acc);cursor:help}
+.right{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.status{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg2);gap:2px}
+.status button{border:0;background:transparent;height:32px;padding:0 11px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--ink3);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.status button:hover{color:var(--ink)}
+.status button[aria-pressed="true"].U{background:var(--unBg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.status button[aria-pressed="true"].M{background:var(--met);color:#03251A}
+.status button[aria-pressed="true"].G{background:var(--gap);color:#2B0710}
+.more{border:1px solid var(--line);background:transparent;border-radius:10px;height:32px;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.more:hover{border-color:var(--acc);color:var(--acc)}
+.hasnote{font-size:11.5px;color:var(--acc2);display:inline-flex;gap:4px;align-items:center}
+
+.hiddenbar{display:flex;align-items:center;gap:12px;justify-content:space-between;border:1px dashed var(--line2);border-radius:14px;padding:11px 16px;margin-bottom:14px;color:var(--ink2);font-size:13.5px;background:var(--panel)}
+.hiddenbar button{border:0;background:none;color:var(--acc);font-weight:600}
+.empty{text-align:center;padding:50px 20px;border:1px dashed var(--line2);border-radius:20px;color:var(--ink2);background:var(--panel)}
+.empty .big{font-size:40px;margin-bottom:6px}
+.empty h3{margin:6px 0;color:var(--ink)}
+
+/* priority */
+.ptable{width:100%;border-collapse:separate;border-spacing:0 8px}
+.ptable th{font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);text-align:start;padding:4px 12px;font-weight:600}
+html[lang="ar"] .ptable th{letter-spacing:0}
+.ptable td{background:var(--panel);border-block:1px solid var(--line);padding:12px;vertical-align:middle;font-size:14px}
+.ptable td:first-child{border-inline-start:1px solid var(--line);border-start-start-radius:14px;border-end-start-radius:14px}
+.ptable td:last-child{border-inline-end:1px solid var(--line);border-start-end-radius:14px;border-end-end-radius:14px}
+.ptable tr.row{cursor:pointer;transition:.15s}
+.ptable tr.row:hover td{background:var(--panel2);border-color:var(--line2)}
+.rank{font-family:var(--mono);font-weight:700;font-size:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gap),#F97316);color:#fff}
+.ptable tr:nth-child(n+4) .rank{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+
+/* summary */
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 4px;font-size:17px}
+.panel .sub{color:var(--ink3);font-size:13px;margin:0 0 18px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.srow:first-of-type{border-top:0}
+.srow:hover b{color:var(--acc)}
+.srow .bar{grid-column:1/-1;height:10px}
+.srow small{font-family:var(--mono);color:var(--ink3);font-size:12px}
+.stbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.stbl th,.stbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+.stbl th:first-child,.stbl td:first-child{text-align:start}
+.stbl th{font-size:11.5px;color:var(--ink3);font-weight:600;text-transform:uppercase}
+.stbl td{font-family:var(--mono)} .stbl td:first-child{font-family:var(--font)}
+.stbl tr.tot td{font-weight:700;border-bottom:0}
+.rbars{display:grid;gap:14px}
+.rbar{display:grid;grid-template-columns:80px 1fr 34px;align-items:center;gap:12px;font-size:13.5px}
+.rbar .bar{height:14px}
+.rbar b{font-family:var(--mono);text-align:end}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.score{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.score b{font-family:var(--mono);font-size:30px;color:var(--met)}
+
+/* standards */
+.stds{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.std{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.std:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.std.primary{border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 8%,var(--panel)),var(--panel))}
+.std h4{margin:0;font-size:15px}
+.std p{margin:0;color:var(--ink2);font-size:13.5px;flex:1}
+.std a.go{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;text-decoration:none}
+.std a.go:hover{text-decoration:underline}
+.warnb{font-size:12px;color:var(--md);display:inline-flex;gap:6px;align-items:center}
+.ctls{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:12px}
+.ctlrow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--panel);text-align:start;transition:.15s}
+.ctlrow:hover{border-color:var(--acc)}
+.ctlrow code{font-family:var(--mono);font-size:12px;color:var(--acc);min-width:64px}
+.ctlrow span{font-size:13px;flex:1}
+.ctlrow small{font-family:var(--mono);color:var(--ink3);font-size:11.5px}
+h2.t{font-size:20px;margin:30px 0 6px}
+p.t{color:var(--ink3);margin:0 0 6px;font-size:13.5px}
+
+/* guide */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.step .no{font-family:var(--mono);font-size:13px;font-weight:700;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;margin-bottom:12px}
+.step h4{margin:0 0 6px}
+.step p{margin:0;color:var(--ink2);font-size:13.5px}
+.note{margin-top:16px;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel);color:var(--ink2);font-size:13.5px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.keys div{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2)}
+kbd{font-family:var(--mono);font-size:11.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink)}
+
+/* modal */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(3,7,16,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}
+.scrim.open{display:flex;opacity:1}
+.modal{width:min(780px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}}
+.mh{position:sticky;top:0;background:var(--panel);padding:20px 24px 14px;border-bottom:1px solid var(--line);z-index:1}
+.mh .row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mh h3{margin:0;font-size:19px;line-height:1.4}
+.mb{padding:18px 24px 24px;display:grid;gap:18px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mbox{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--bg2)}
+.mbox small{display:block;font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;font-weight:600}
+html[lang="ar"] .mbox small{letter-spacing:0}
+.mbox b{font-size:13.5px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+html[lang="ar"] .lbl{letter-spacing:0}
+.whybox{border-inline-start:3px solid var(--acc);padding:10px 14px;background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:0 12px 12px 0;color:var(--ink)}
+html[dir="rtl"] .whybox{border-radius:12px 0 0 12px}
+ol.acts{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:8px}
+ol.acts>li{counter-increment:a;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+ol.acts>li::before{content:counter(a);font-family:var(--mono);font-size:12px;font-weight:700;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line2);color:var(--acc)}
+ol.acts ul{margin:6px 0 0;padding-inline-start:18px;color:var(--ink2)}
+.ctlist{display:grid;gap:7px}
+.ctlist a{display:flex;gap:10px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--ink);transition:.15s}
+.ctlist a:hover{border-color:var(--acc)}
+.ctlist code{font-family:var(--mono);color:var(--acc);font-size:12.5px;min-width:70px}
+textarea{width:100%;min-height:80px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:11px 13px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--acc)}
+.mf{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.x{margin-inline-start:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;color:var(--ink2)}
+.x:hover{color:var(--ink);border-color:var(--acc)}
+.navb{display:flex;gap:8px}
+
+/* tooltip */
+#tip{position:fixed;z-index:120;max-width:320px;background:#0B1324;color:#E7EEFB;border:1px solid #2A3D63;border-radius:12px;padding:10px 12px;font-size:12.8px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s;box-shadow:0 14px 40px -10px rgba(0,0,0,.6)}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;color:#22D3EE;font-size:12px;margin-bottom:2px;font-family:var(--mono)}
+#tip .hint{display:block;color:#7D8BAA;font-size:11px;margin-top:5px}
+
+/* toast */
+#toasts{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%);z-index:130;display:grid;gap:8px;justify-items:center}
+html[dir="rtl"] #toasts{transform:translateX(50%)}
+.toast{display:flex;align-items:center;gap:12px;background:#0B1324;color:#E7EEFB;border:1px solid #2A3D63;border-radius:14px;padding:10px 12px 10px 16px;font-size:13.5px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);animation:tin .25s}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+.toast button{border:0;background:#22D3EE;color:#04212A;font-weight:700;border-radius:9px;padding:6px 11px;font-size:12.5px}
+.toast .i{width:8px;height:8px;border-radius:50%}
+
+/* confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:140;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+
+footer{margin-top:40px;color:var(--ink3);font-size:12.5px;text-align:center}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .domains{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .card{grid-template-columns:auto 1fr}
+  .right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .tbtn .tx{display:none}
+  .brand small,.brand>div:last-child{display:none}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .ringbox{flex-direction:column;align-items:stretch}
+  .ring{margin:0 auto}
+  .ptable .hide-sm{display:none}
+}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,.top,.nav,.tools,.filters,.domains,.right,.hiddenbar,#toasts,footer{display:none!important}
+  .card{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  .sec.closed .list{display:grid}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <div style="min-width:0"><b data-i="appTitle"></b><small data-i="appSub"></small></div>
+    </div>
+    <div class="sp"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+    <button type="button" class="tbtn icon" id="themeBtn" data-tipk="tipTheme" aria-label="Theme"></button>
+    <button type="button" class="tbtn" id="exportBtn" data-tipk="tipExport"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span class="tx" data-i="export"></span></button>
+    <button type="button" class="tbtn icon" id="printBtn" data-tipk="tipPrint" aria-label="Print"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button>
+    <button type="button" class="tbtn icon" id="resetBtn" data-tipk="tipReset" aria-label="Reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hcard">
+      <span class="eyebrow"><i></i><span data-i="eyebrow"></span></span>
+      <h1 data-ih="heroTitle"></h1>
+      <p class="lead" data-i="heroLead"></p>
+      <div class="tags" id="heroTags"></div>
+    </div>
+    <div class="hcard">
+      <div class="ringbox">
+        <div class="ring">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs>
+            <circle cx="75" cy="75" r="64" fill="none" stroke="var(--bg2)" stroke-width="12"/>
+            <circle id="ringMet" cx="75" cy="75" r="64" fill="none" stroke="var(--met)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
+            <circle id="ringGap" cx="75" cy="75" r="64" fill="none" stroke="var(--gap)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
+          </svg>
+          <div class="val"><b id="pct">0%</b><span data-i="assessed"></span></div>
+        </div>
+        <div class="kpis">
+          <button type="button" class="kpi met" data-kpi="M"><b id="kMet">0</b><span data-i="met"></span></button>
+          <button type="button" class="kpi gap" data-kpi="G"><b id="kGap">0</b><span data-i="gaps"></span></button>
+          <button type="button" class="kpi un" data-kpi="U"><b id="kUn">0</b><span data-i="unassessed"></span></button>
+          <button type="button" class="kpi hi" data-kpi="HG"><b id="kHi">0</b><span data-i="highGaps"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav" role="tablist" id="nav">
+    <button type="button" role="tab" data-view="checklist" aria-selected="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span data-i="tabChecklist"></span></button>
+    <button type="button" role="tab" data-view="priority" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span data-i="tabPriority"></span><span class="badge" id="gapBadge">0</span></button>
+    <button type="button" role="tab" data-view="summary" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i="tabSummary"></span></button>
+    <button type="button" role="tab" data-view="standards" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14zM20 17v4H6.5"/></svg><span data-i="tabStandards"></span></button>
+    <button type="button" role="tab" data-view="guide" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span data-i="tabGuide"></span></button>
+  </nav>
+
+  <section id="v-checklist">
+    <div class="domains" id="domains"></div>
+    <div class="tools">
+      <label class="search"><span class="sr" data-i="search"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off"><kbd>/</kbd>
+      </label>
+      <div class="switch" role="switch" tabindex="0" id="hideSw" aria-checked="true"><span class="tr"></span><span data-i="hideDone"></span></div>
+    </div>
+    <div class="filters">
+      <span class="flabel" data-i="fStatus"></span>
+      <div class="seg" id="fStatus"></div>
+      <span class="flabel" data-i="fRisk"></span>
+      <div class="seg" id="fRisk"></div>
+      <span class="flabel" data-i="fUrg"></span>
+      <div class="seg" id="fUrg"></div>
+      <button type="button" class="clear" id="clearF" data-i="clear"></button>
+    </div>
+    <div id="hiddenbar"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="v-priority" hidden></section>
+  <section id="v-summary" hidden></section>
+  <section id="v-standards" hidden></section>
+  <section id="v-guide" hidden></section>
+
+  <footer data-i="footer"></footer>
+</main>
+
+<div class="scrim" id="scrim" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
+<div id="tip" role="tooltip"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+const TEAMS = {
+  iam:{en:"Identity and access team",ar:"فريق الهوية وإدارة الوصول"},
+  net:{en:"Campus network team",ar:"فريق شبكة الحرم الجامعي"},
+  ssit:{en:"Student systems IT team",ar:"فريق تقنية أنظمة الطلاب"},
+  pki:{en:"Registrar and PKI team",ar:"فريق شؤون التسجيل والبنية التحتية للمفاتيح العامة (PKI)"},
+  ops:{en:"IT operations team",ar:"فريق عمليات تقنية المعلومات"},
+  soc:{en:"Security operations team",ar:"فريق عمليات الأمن"},
+  bkp:{en:"Infrastructure and backup team",ar:"فريق البنية التحتية والنسخ الاحتياطي"}
+};
+const DOMAINS = [
+  {n:1,en:"Accounts and Access",ar:"الحسابات والوصول",icon:"key"},
+  {n:2,en:"Campus Network and Wi-Fi",ar:"شبكة الحرم الجامعي والواي فاي",icon:"wifi"},
+  {n:3,en:"Student Data Protection and Encryption",ar:"حماية بيانات الطلاب والتشفير",icon:"lock"},
+  {n:4,en:"Security Operations and Resilience",ar:"العمليات الأمنية والمرونة",icon:"shield"}
+];
+// r = risk (H/M/L), u = urgency level (H/M/L), t = timeframe key
+const ITEMS = [
+{id:1,d:1,r:"H",u:"H",t:"2w",tm:"iam",s:"NIST SP 800-53 Rev. 5 IA-2, AC-2(9)",
+q:"Does every staff member who accesses the grade system use a unique individual account, and how is that identity authenticated?",
+a:"1) Replace shared staff logins with unique named accounts. 2) Require individual authentication for each user and review account records and sign-in logs to identify any remaining shared accounts.",
+w:"Grade-system actions must be traceable to the exact person who performed them.",
+qa:"هل يستخدم كل موظف يصل إلى نظام الدرجات حسابًا فرديًا خاصًا به، وكيف يتم التحقق من هويته؟",
+aa:"1) استبدال حسابات الدخول المشتركة بين الموظفين بحسابات فردية مُسمّاة. 2) فرض التحقق الفردي من هوية كل مستخدم، ومراجعة سجلات الحسابات وسجلات تسجيل الدخول لاكتشاف أي حسابات مشتركة متبقية.",
+wa:"يجب أن يكون كل إجراء في نظام الدرجات قابلًا للتتبع إلى الشخص الذي نفّذه بالتحديد."},
+{id:2,d:1,r:"M",u:"M",t:"3m",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-2",
+q:"Before a new teaching assistant receives an account and course access, who must approve it and how is the approval recorded?",
+a:"1) Require documented approval from an authorized course owner or department before access is granted. 2) Review a sample of recent TA accounts against their approvals.",
+w:"Wrong or unapproved course access can expose another class’s grades and student information.",
+qa:"قبل أن يحصل مساعد تدريس جديد على حساب وصلاحية وصول إلى المقرر، من الذي يجب أن يوافق على ذلك، وكيف تُوثَّق الموافقة؟",
+aa:"1) اشتراط موافقة موثقة من مسؤول المقرر أو القسم المخوّل قبل منح الوصول. 2) مراجعة عينة من حسابات مساعدي التدريس الحديثة ومطابقتها مع موافقاتها.",
+wa:"قد يؤدي منح وصول خاطئ أو غير معتمد إلى مقرر ما إلى كشف درجات ومعلومات طلاب فصل آخر."},
+{id:3,d:1,r:"H",u:"H",t:"imm",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-3",
+q:"When a student signs in, does the grade system enforce access only to that student’s own grades?",
+a:"1) Enforce record-level authorization for every grade request. 2) Repeat the two-user test after the fix and keep the result as evidence.",
+w:"A student must not be able to read another student’s private academic results.",
+qa:"عندما يسجّل الطالب دخوله، هل يقصر نظام الدرجات وصوله على درجاته الخاصة فقط؟",
+aa:"1) فرض التفويض على مستوى السجل لكل طلب للاطلاع على الدرجات. 2) إعادة اختبار المستخدمَين بعد الإصلاح والاحتفاظ بالنتيجة كدليل.",
+wa:"يجب ألا يتمكن أي طالب من الاطلاع على النتائج الأكاديمية الخاصة بطالب آخر."},
+{id:4,d:1,r:"H",u:"H",t:"2w",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-6, AC-6(1)",
+q:"Which roles can change the grade system’s security settings, and are those privileges limited to staff whose jobs require them?",
+a:"1) Remove unnecessary administrator rights. 2) Assign only the minimum privileges each role needs and review the list every six months.",
+w:"Excess administrator access can allow one unnecessary account to affect the entire grade system.",
+qa:"ما الأدوار التي يمكنها تغيير إعدادات الأمان في نظام الدرجات، وهل تقتصر هذه الصلاحيات على الموظفين الذين تتطلب وظائفهم ذلك؟",
+aa:"1) إزالة صلاحيات المسؤول غير الضرورية. 2) منح كل دور الحد الأدنى من الصلاحيات التي يحتاجها فقط، ومراجعة القائمة كل ستة أشهر.",
+wa:"قد تسمح صلاحيات المسؤول الزائدة لحساب واحد غير ضروري بالتأثير على نظام الدرجات بأكمله."},
+{id:5,d:1,r:"H",u:"H",t:"imm",tm:"iam",s:"NIST SP 800-53 Rev. 5 IA-2(1)",
+q:"Are administrator accounts required to use multi-factor authentication for every privileged sign-in?",
+a:"1) Enforce MFA for all privileged accounts. 2) Review the exception list and remove unnecessary exceptions.",
+w:"MFA reduces the chance that a stolen administrator password alone can expose student records.",
+qa:"هل يُلزَم مستخدمو حسابات المسؤولين باستخدام المصادقة متعددة العوامل (MFA) عند كل تسجيل دخول بصلاحيات مميزة؟",
+aa:"1) فرض المصادقة متعددة العوامل (MFA) على جميع الحسابات ذات الصلاحيات المميزة. 2) مراجعة قائمة الاستثناءات وإزالة غير الضروري منها.",
+wa:"تقلل المصادقة متعددة العوامل من احتمال أن تكفي كلمة مرور مسروقة لمسؤول وحدها لكشف سجلات الطلاب."},
+{id:6,d:1,r:"M",u:"M",t:"2w",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-5",
+q:"Can one person both request and give final approval for the same grade correction?",
+a:"1) Require final approval from a separate authorized person. 2) Configure the workflow so requester and approver cannot be the same account.",
+w:"Independent approval reduces the chance of an improper or fraudulent grade change.",
+qa:"هل يمكن لشخص واحد أن يطلب تصحيح درجة ما ويمنح الموافقة النهائية عليه في الوقت نفسه؟",
+aa:"1) اشتراط الموافقة النهائية من شخص آخر مخوّل. 2) ضبط سير العمل بحيث لا يمكن أن يكون مقدّم الطلب والمعتمِد الحساب نفسه.",
+wa:"تقلل الموافقة المستقلة من احتمال تغيير الدرجات بشكل غير سليم أو احتيالي."},
+{id:7,d:1,r:"M",u:"H",t:"2w",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-2, PS-4",
+q:"When a staff member leaves the university or changes role, how quickly is their grade-system access removed or adjusted?",
+a:"1) Define a deadline for removing or adjusting access (for example, same day for departures). 2) Confirm completion with HR and report any late removals.",
+w:"Former staff, or staff with changed duties, should not keep access they no longer need.",
+qa:"عندما يغادر أحد الموظفين الجامعة أو يتغير دوره، ما مدى سرعة إزالة وصوله إلى نظام الدرجات أو تعديله؟",
+aa:"1) تحديد مهلة لإزالة الوصول أو تعديله (مثلًا في اليوم نفسه عند المغادرة). 2) تأكيد الإنجاز مع الموارد البشرية والإبلاغ عن أي حالات إزالة متأخرة.",
+wa:"يجب ألا يحتفظ الموظفون السابقون، أو من تغيرت مهامهم، بوصول لم يعودوا بحاجة إليه."},
+{id:8,d:1,r:"L",u:"L",t:"3m",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-11",
+q:"After a registrar workstation is left inactive, does it automatically lock and require the user to authenticate again?",
+a:"1) Configure automatic session locking after inactivity (for example, 10–15 minutes). 2) Verify the setting on a sample of registrar workstations.",
+w:"An unattended logged-in workstation could let another person use the employee’s open session.",
+qa:"عند ترك محطة عمل شؤون التسجيل دون نشاط، هل تُقفل تلقائيًا وتطلب من المستخدم إعادة التحقق من هويته؟",
+aa:"1) ضبط القفل التلقائي للجلسة بعد فترة عدم النشاط (مثلًا 10–15 دقيقة). 2) التحقق من الإعداد على عينة من محطات عمل شؤون التسجيل.",
+wa:"قد تسمح محطة عمل مفتوحة دون رقابة لشخص آخر باستخدام الجلسة المفتوحة للموظف."},
+{id:9,d:1,r:"H",u:"H",t:"2w",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-7",
+q:"Does the grade system limit repeated unsuccessful login attempts and temporarily lock or delay access after a defined number of failed attempts?",
+a:"1) Configure a limit for consecutive unsuccessful login attempts and define the appropriate lockout or delay response. 2) Test repeated failed login attempts and verify that the system applies the configured protection.",
+w:"Repeated login attempts could allow attackers to guess staff passwords and gain unauthorized access to sensitive student records.",
+qa:"هل يحدّ نظام الدرجات من محاولات تسجيل الدخول الفاشلة المتكررة، ويقفل الوصول أو يؤخره مؤقتًا بعد عدد محدد من المحاولات الفاشلة؟",
+aa:"1) ضبط حد لمحاولات تسجيل الدخول الفاشلة المتتالية وتحديد استجابة القفل أو التأخير المناسبة. 2) اختبار محاولات الدخول الفاشلة المتكررة والتحقق من أن النظام يطبق الحماية المضبوطة.",
+wa:"قد تتيح محاولات الدخول المتكررة للمهاجمين تخمين كلمات مرور الموظفين والوصول غير المصرح به إلى سجلات الطلاب الحساسة."},
+{id:10,d:1,r:"M",u:"M",t:"3m",tm:"iam",s:"NIST SP 800-53 Rev. 5 AC-2",
+q:"Does the university periodically review active grade-system accounts and their assigned permissions to confirm that users still require their existing access?",
+a:"1) Establish a periodic review of active user accounts and their assigned course permissions. 2) Remove unnecessary access and document the results of each review.",
+w:"Outdated permissions may allow employees to access confidential student records after their responsibilities have changed.",
+qa:"هل تراجع الجامعة دوريًا الحسابات النشطة في نظام الدرجات وصلاحياتها للتأكد من أن المستخدمين ما زالوا بحاجة إلى وصولهم الحالي؟",
+aa:"1) إنشاء مراجعة دورية لحسابات المستخدمين النشطة وصلاحيات المقررات المخصصة لها. 2) إزالة الوصول غير الضروري وتوثيق نتائج كل مراجعة.",
+wa:"قد تسمح الصلاحيات القديمة للموظفين بالوصول إلى سجلات الطلاب السرية بعد تغيّر مسؤولياتهم."},
+{id:11,d:2,r:"H",u:"H",t:"2w",tm:"net",s:"NIST SP 800-53 Rev. 5 AC-18(1)",
+q:"What authentication and encryption protect the staff Wi-Fi, and are those settings enforced for staff connections?",
+a:"1) Require approved wireless authentication (for example WPA2/WPA3-Enterprise) and encryption. 2) Remove insecure configurations such as open networks or shared passwords.",
+w:"Weak wireless protection can allow unauthorized access or expose campus traffic.",
+qa:"ما وسائل المصادقة والتشفير التي تحمي شبكة الواي فاي الخاصة بالموظفين، وهل تُفرض هذه الإعدادات على اتصالاتهم؟",
+aa:"1) اشتراط مصادقة لاسلكية وتشفير معتمدين (مثل WPA2/WPA3-Enterprise). 2) إزالة الإعدادات غير الآمنة مثل الشبكات المفتوحة أو كلمات المرور المشتركة.",
+wa:"قد تسمح الحماية اللاسلكية الضعيفة بالوصول غير المصرح به أو بكشف حركة بيانات الحرم الجامعي."},
+{id:12,d:2,r:"H",u:"H",t:"imm",tm:"net",s:"NIST SP 800-53 Rev. 5 SC-7",
+q:"Is guest Wi-Fi technically isolated from networks that contain student records, and how do you verify that isolation?",
+a:"1) Block guest access to protected internal networks. 2) Verify with a repeatable connectivity test from a guest device and repeat after every change.",
+w:"A visitor’s device should not be able to reach sensitive university systems.",
+qa:"هل شبكة الواي فاي المخصصة للضيوف معزولة تقنيًا عن الشبكات التي تحتوي على سجلات الطلاب، وكيف تتحققون من هذا العزل؟",
+aa:"1) منع وصول الضيوف إلى الشبكات الداخلية المحمية. 2) التحقق باختبار اتصال قابل للتكرار من جهاز ضيف، وإعادته بعد كل تغيير.",
+wa:"يجب ألا يتمكن جهاز الزائر من الوصول إلى أنظمة الجامعة الحساسة."},
+{id:13,d:2,r:"H",u:"H",t:"2w",tm:"net",s:"NIST SP 800-53 Rev. 5 SC-7(5)",
+q:"Does the campus firewall deny traffic by default unless an explicit approved rule allows it?",
+a:"1) Use a deny-by-default policy. 2) Allow only documented, approved connections and review the rules twice a year.",
+w:"Default-deny reduces the chance that an unapproved connection can reach a protected system.",
+qa:"هل يرفض الجدار الناري للحرم الجامعي حركة البيانات افتراضيًا ما لم تسمح بها قاعدة صريحة معتمدة؟",
+aa:"1) اعتماد سياسة الرفض الافتراضي. 2) السماح فقط بالاتصالات الموثقة والمعتمدة، ومراجعة القواعد مرتين سنويًا.",
+wa:"يقلل الرفض الافتراضي من احتمال وصول اتصال غير معتمد إلى نظام محمي."},
+{id:14,d:2,r:"M",u:"H",t:"2w",tm:"net",s:"NIST SP 800-53 Rev. 5 AC-17(2)",
+q:"When staff connect remotely to internal university systems, are they required to use an approved encrypted connection such as the university VPN?",
+a:"1) Require approved encrypted remote access (VPN with MFA) for internal administration. 2) Disable insecure remote-access routes.",
+w:"Remote staff connections may carry sensitive administrative activity across untrusted networks.",
+qa:"عندما يتصل الموظفون عن بُعد بأنظمة الجامعة الداخلية، هل يُلزَمون باستخدام اتصال مشفّر معتمد مثل الشبكة الافتراضية الخاصة (VPN) للجامعة؟",
+aa:"1) اشتراط وصول عن بُعد مشفّر ومعتمد (VPN مع MFA) لأعمال الإدارة الداخلية. 2) تعطيل مسارات الوصول عن بُعد غير الآمنة.",
+wa:"قد تنقل اتصالات الموظفين عن بُعد أنشطة إدارية حساسة عبر شبكات غير موثوقة."},
+{id:15,d:2,r:"M",u:"M",t:"3m",tm:"net",s:"NIST SP 800-53 Rev. 5 SI-4",
+q:"How does IT detect and respond to unexpected IP-to-MAC mappings or ARP spoofing on local campus networks?",
+a:"1) Enable Dynamic ARP Inspection or ARP monitoring. 2) Alert on suspicious mappings and assign an investigation process.",
+w:"A forged ARP mapping can redirect local traffic and enable interception or denial of service.",
+qa:"كيف يكتشف قسم تقنية المعلومات ارتباطات عناوين IP بعناوين MAC غير المتوقعة أو انتحال ARP في الشبكات المحلية للحرم الجامعي ويستجيب لها؟",
+aa:"1) تفعيل الفحص الديناميكي لـ ARP أو مراقبة ARP. 2) إطلاق تنبيهات عند الارتباطات المشبوهة وتحديد إجراء للتحقيق فيها.",
+wa:"قد يؤدي ارتباط ARP مزوّر إلى إعادة توجيه حركة البيانات المحلية وتمكين اعتراضها أو تعطيل الخدمة."},
+{id:16,d:2,r:"M",u:"M",t:"3m",tm:"net",s:"NIST SP 800-53 Rev. 5 AC-18",
+q:"Are only approved wireless access points allowed on campus, and how do you detect an unapproved or rogue access point?",
+a:"1) Investigate unrecognized access points. 2) Require authorization before any new access point is installed.",
+w:"A rogue or unmanaged access point can create an uncontrolled path into campus networks.",
+qa:"هل يُسمح فقط بنقاط الوصول اللاسلكية المعتمدة في الحرم الجامعي، وكيف تكتشفون نقطة وصول غير معتمدة أو دخيلة؟",
+aa:"1) التحقيق في نقاط الوصول غير المعروفة. 2) اشتراط الحصول على تصريح قبل تركيب أي نقطة وصول جديدة.",
+wa:"قد تُنشئ نقطة وصول دخيلة أو غير مُدارة مسارًا غير خاضع للرقابة إلى شبكات الحرم الجامعي."},
+{id:17,d:2,r:"L",u:"L",t:"6m",tm:"net",s:"NIST SP 800-53 Rev. 5 CM-7",
+q:"Are only the management services actually needed enabled on classroom switches?",
+a:"1) Disable unused management services. 2) Verify the approved configuration is saved and applied.",
+w:"Every unnecessary service creates another possible point of attack.",
+qa:"هل تقتصر خدمات الإدارة المفعّلة على محولات الشبكة (Switches) في القاعات الدراسية على ما هو مطلوب فعليًا؟",
+aa:"1) تعطيل خدمات الإدارة غير المستخدمة. 2) التحقق من حفظ الإعدادات المعتمدة وتطبيقها.",
+wa:"كل خدمة غير ضرورية تُنشئ نقطة هجوم محتملة إضافية."},
+{id:18,d:2,r:"M",u:"M",t:"3m",tm:"net",s:"NIST SP 800-53 Rev. 5 SC-5",
+q:"What protects the exam portal from traffic-flood or denial-of-service attacks, and has capacity or response been tested before exams?",
+a:"1) Define traffic-protection limits and escalation procedures with the provider. 2) Test them before each high-stakes exam period.",
+w:"A traffic flood during an exam could make the portal unavailable to an entire cohort.",
+qa:"ما الذي يحمي بوابة الامتحانات من هجمات إغراق حركة البيانات أو حجب الخدمة، وهل اختُبرت السعة أو الاستجابة قبل الامتحانات؟",
+aa:"1) تحديد حدود حماية حركة البيانات وإجراءات التصعيد مع مزوّد الخدمة. 2) اختبارها قبل كل فترة امتحانات مهمة.",
+wa:"قد يؤدي إغراق حركة البيانات أثناء الامتحان إلى تعطّل البوابة أمام دفعة كاملة من الطلاب."},
+{id:19,d:2,r:"H",u:"H",t:"2w",tm:"net",s:"NIST SP 800-53 Rev. 5 SI-2",
+q:"Are network devices regularly updated to fix security weaknesses?",
+a:"1) Install security updates on routers, switches and wireless access points. 2) Regularly check for new updates.",
+w:"Outdated network devices may contain security weaknesses that attackers can exploit.",
+qa:"هل تُحدَّث أجهزة الشبكة بانتظام لمعالجة الثغرات الأمنية؟",
+aa:"1) تثبيت التحديثات الأمنية على أجهزة التوجيه والمحولات ونقاط الوصول اللاسلكية. 2) التحقق بانتظام من وجود تحديثات جديدة.",
+wa:"قد تحتوي أجهزة الشبكة غير المحدّثة على ثغرات أمنية يمكن للمهاجمين استغلالها."},
+{id:20,d:2,r:"M",u:"M",t:"3m",tm:"net",s:"NIST SP 800-53 Rev. 5 SI-4",
+q:"Does the university monitor network traffic to detect suspicious activities?",
+a:"1) Use a network monitoring tool to detect suspicious traffic. 2) Set up alerts and investigate suspicious activities.",
+w:"Helps detect network attacks and respond before they cause further damage.",
+qa:"هل تراقب الجامعة حركة بيانات الشبكة لاكتشاف الأنشطة المشبوهة؟",
+aa:"1) استخدام أداة لمراقبة الشبكة لاكتشاف حركة البيانات المشبوهة. 2) إعداد التنبيهات والتحقيق في الأنشطة المشبوهة.",
+wa:"يساعد على اكتشاف هجمات الشبكة والاستجابة لها قبل أن تُحدث مزيدًا من الضرر."},
+{id:21,d:3,r:"H",u:"H",t:"2w",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-28(1)",
+q:"Are admissions files containing IDs and other personal data encrypted at rest wherever they are stored?",
+a:"1) Enable approved encryption at rest. 2) Verify that existing admissions files are covered, not only new ones.",
+w:"If storage is copied, lost, or accessed improperly, unencrypted identity documents can expose applicants’ personal data.",
+qa:"هل ملفات القبول التي تحتوي على وثائق الهوية وغيرها من البيانات الشخصية مشفّرة أثناء التخزين أينما حُفظت؟",
+aa:"1) تفعيل التشفير المعتمد للبيانات المخزنة. 2) التحقق من أن التشفير يشمل ملفات القبول الحالية وليس الجديدة فقط.",
+wa:"إذا نُسخت وسائط التخزين أو فُقدت أو جرى الوصول إليها بشكل غير سليم، فقد تكشف وثائق الهوية غير المشفّرة البيانات الشخصية للمتقدمين."},
+{id:22,d:3,r:"H",u:"H",t:"imm",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-8(1)",
+q:"Are grades encrypted and integrity-protected whenever they move between the learning platform and the registrar system?",
+a:"1) Require encrypted, integrity-protected transport (TLS) for grade transfers. 2) Retire any plaintext route and re-test the connection.",
+w:"Unprotected grade transfers could be read or modified while moving between systems.",
+qa:"هل تُشفَّر الدرجات وتُحمى سلامتها كلما انتقلت بين منصة التعلم ونظام شؤون التسجيل؟",
+aa:"1) اشتراط نقل مشفّر ومحمي السلامة (TLS) لعمليات نقل الدرجات. 2) إلغاء أي مسار نقل غير مشفّر وإعادة اختبار الاتصال.",
+wa:"قد تُقرأ الدرجات غير المحمية أو تُعدَّل أثناء انتقالها بين الأنظمة."},
+{id:23,d:3,r:"H",u:"H",t:"2w",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-12",
+q:"Who is allowed to use, manage, or export the encryption keys that protect student records?",
+a:"1) Restrict key use and export to authorized roles. 2) Protect keys in an approved secure store (HSM or vault) and review access regularly.",
+w:"Someone who obtains an encryption key may be able to bypass the protection on student files.",
+qa:"من المسموح له باستخدام مفاتيح التشفير التي تحمي سجلات الطلاب أو إدارتها أو تصديرها؟",
+aa:"1) قصر استخدام المفاتيح وتصديرها على الأدوار المخوّلة. 2) حماية المفاتيح في مخزن آمن معتمد (HSM أو خزنة مفاتيح) ومراجعة الوصول بانتظام.",
+wa:"من يحصل على مفتاح تشفير قد يتمكن من تجاوز الحماية المفروضة على ملفات الطلاب."},
+{id:24,d:3,r:"M",u:"M",t:"3m",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-12, IR-4",
+q:"If a student-records encryption key is suspected to be compromised, how is it revoked or replaced and how are affected records protected?",
+a:"1) Revoke or rotate the affected key promptly and assess exposed data. 2) Re-encrypt records when required and rehearse the procedure once a year.",
+w:"A compromised key can keep exposing records until it is replaced and the affected data is addressed.",
+qa:"إذا اشتُبه في اختراق مفتاح تشفير سجلات الطلاب، فكيف يُلغى أو يُستبدل، وكيف تُحمى السجلات المتأثرة؟",
+aa:"1) إلغاء المفتاح المتأثر أو تدويره فورًا وتقييم البيانات المكشوفة. 2) إعادة تشفير السجلات عند الحاجة، والتدرب على الإجراء مرة واحدة سنويًا.",
+wa:"يظل المفتاح المخترق يكشف السجلات إلى أن يُستبدل وتُعالج البيانات المتأثرة."},
+{id:25,d:3,r:"M",u:"M",t:"3m",tm:"ssit",s:"NIST SP 800-53 Rev. 5 AC-6, SC-28",
+q:"Who can create or read memory dumps on the student portal systems, and are debugging privileges restricted?",
+a:"1) Restrict memory-dump creation and reading to authorized troubleshooters. 2) Encrypt stored dump files and delete dumps once troubleshooting ends.",
+w:"Memory dumps can contain decrypted student records, passwords, encryption keys, and session tokens.",
+qa:"من يستطيع إنشاء تفريغات الذاكرة (Memory Dumps) أو قراءتها على أنظمة بوابة الطلاب، وهل صلاحيات التصحيح البرمجي مقيّدة؟",
+aa:"1) قصر إنشاء تفريغات الذاكرة وقراءتها على المختصين المخوّلين بمعالجة الأعطال. 2) تشفير ملفات التفريغ المخزنة وحذفها فور انتهاء معالجة العطل.",
+wa:"قد تحتوي تفريغات الذاكرة على سجلات طلاب غير مشفّرة وكلمات مرور ومفاتيح تشفير ورموز جلسات."},
+{id:26,d:3,r:"M",u:"M",t:"3m",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-4",
+q:"After one student logs out of a shared lab computer, how does the system prevent the next student from seeing data left in reused memory, temporary files, or sessions?",
+a:"1) Clear or isolate reused resources between users. 2) Repeat the two-user test to verify that no data remains accessible.",
+w:"A later lab user must not be able to see information left by the previous user.",
+qa:"بعد أن يسجّل طالب خروجه من حاسوب مشترك في المعمل، كيف يمنع النظام الطالب التالي من رؤية بيانات متبقية في الذاكرة المعاد استخدامها أو الملفات المؤقتة أو الجلسات؟",
+aa:"1) مسح الموارد المعاد استخدامها أو عزلها بين المستخدمين. 2) تكرار اختبار المستخدمَين للتحقق من عدم بقاء أي بيانات يمكن الوصول إليها.",
+wa:"يجب ألا يتمكن مستخدم المعمل اللاحق من رؤية معلومات تركها المستخدم السابق."},
+{id:27,d:3,r:"M",u:"M",t:"3m",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-39",
+q:"On a shared university server, how are different applications or processes isolated so one cannot read another application’s memory?",
+a:"1) Enforce process, container, or virtual-machine isolation as appropriate. 2) Verify the separation settings after each platform change.",
+w:"A compromised application should not be able to read sensitive data being processed by another application.",
+qa:"على خادم جامعي مشترك، كيف تُعزل التطبيقات أو العمليات المختلفة بحيث لا يستطيع أحدها قراءة ذاكرة تطبيق آخر؟",
+aa:"1) فرض العزل على مستوى العمليات أو الحاويات أو الأجهزة الافتراضية حسب الحاجة. 2) التحقق من إعدادات الفصل بعد كل تغيير في المنصة.",
+wa:"يجب ألا يتمكن تطبيق مخترق من قراءة بيانات حساسة يعالجها تطبيق آخر."},
+{id:28,d:3,r:"M",u:"H",t:"2w",tm:"pki",s:"NIST SP 800-53 Rev. 5 AU-10, SI-7, SC-17; RFC 5280 §6.1.1, §6.1.3",
+q:"If the university issues electronic transcripts or certificates, can a recipient verify they are genuine and unaltered (valid issuer, intact signature, trusted and unrevoked certificate)?",
+a:"1) Sign official documents with the registrar’s authorized signing service and publish verification steps. 2) Make verification fail on any change; check the certificate chain, validity dates and revocation, and treat unknown revocation status as a failure. 3) Limit the private signing key to the signing service and block export.",
+w:"A forged or altered transcript could be accepted as an official university record.",
+qa:"إذا كانت الجامعة تُصدر كشوف درجات أو شهادات إلكترونية، فهل يستطيع المستلم التحقق من أصالتها وعدم تعديلها (جهة إصدار صحيحة، توقيع سليم، شهادة رقمية موثوقة وغير ملغاة)؟",
+aa:"1) توقيع الوثائق الرسمية عبر خدمة التوقيع المعتمدة لدى شؤون التسجيل ونشر خطوات التحقق. 2) جعل التحقق يفشل عند أي تعديل؛ وفحص سلسلة الشهادات وتواريخ الصلاحية والإلغاء، واعتبار حالة الإلغاء غير المعروفة فشلًا. 3) قصر مفتاح التوقيع الخاص على خدمة التوقيع ومنع تصديره.",
+wa:"قد يُقبَل كشف درجات مزوّر أو معدّل على أنه سجل جامعي رسمي."},
+{id:29,d:3,r:"M",u:"M",t:"3m",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SI-7",
+q:"Does the university use hashing to verify that sensitive data has not been altered?",
+a:"1) Generate and securely store hashes of sensitive files. 2) Compare the current hashes with the original hashes to detect unauthorized changes.",
+w:"Helps detect unauthorized changes to sensitive data.",
+qa:"هل تستخدم الجامعة دوال التجزئة (Hashing) للتحقق من عدم تعديل البيانات الحساسة؟",
+aa:"1) توليد قيم التجزئة للملفات الحساسة وتخزينها بشكل آمن. 2) مقارنة قيم التجزئة الحالية بالأصلية لاكتشاف أي تغييرات غير مصرح بها.",
+wa:"يساعد على اكتشاف التغييرات غير المصرح بها في البيانات الحساسة."},
+{id:30,d:3,r:"M",u:"M",t:"3m",tm:"ssit",s:"NIST SP 800-53 Rev. 5 SC-28",
+q:"Does the university use memory encryption to protect sensitive data while it is being processed?",
+a:"1) Enable memory encryption on supported university servers. 2) Verify that sensitive data stored in RAM is protected.",
+w:"Helps protect sensitive data against unauthorized physical access to memory.",
+qa:"هل تستخدم الجامعة تشفير الذاكرة لحماية البيانات الحساسة أثناء معالجتها؟",
+aa:"1) تفعيل تشفير الذاكرة على خوادم الجامعة التي تدعمه. 2) التحقق من حماية البيانات الحساسة المخزنة في ذاكرة الوصول العشوائي (RAM).",
+wa:"يساعد على حماية البيانات الحساسة من الوصول المادي غير المصرح به إلى الذاكرة."},
+{id:31,d:4,r:"M",u:"M",t:"3m",tm:"ops",s:"NIST SP 800-53 Rev. 5 CM-8",
+q:"Is there an up-to-date inventory of campus computers, lab PCs, servers and network devices, with an owner(department responsible) for each?",
+a:"1) Scan the campus network: Discover the devices connected to the university network. 2) Add missing devices: If a device is discovered in the scan but is not registered in the inventory, - Authorized devices: Add them to the inventory. - Unauthorized devices: Block and investigate them. 3) Assign an owner: Make sure every device has a responsible person or department. 4) Review the inventory every quarter: Update the inventory every three months.",
+w:"The university needs to know what devices it has and who is responsible for securing each device.",
+qa:"هل يوجد جرد محدّث لحواسيب الحرم الجامعي وأجهزة المعامل والخوادم وأجهزة الشبكة، مع تحديد مالك (القسم المسؤول) لكل منها؟",
+aa:"1) فحص شبكة الحرم الجامعي: اكتشاف الأجهزة المتصلة بشبكة الجامعة. 2) إضافة الأجهزة الناقصة: إذا اكتُشف جهاز في الفحص ولم يكن مسجلًا في الجرد، - الأجهزة المصرح بها: إضافتها إلى الجرد. - الأجهزة غير المصرح بها: حظرها والتحقيق فيها. 3) تحديد مالك: التأكد من وجود شخص أو قسم مسؤول عن كل جهاز. 4) مراجعة الجرد كل ربع سنة: تحديث الجرد كل ثلاثة أشهر.",
+wa:"تحتاج الجامعة إلى معرفة الأجهزة التي تمتلكها ومن المسؤول عن تأمين كل جهاز."},
+{id:32,d:4,r:"H",u:"H",t:"2w",tm:"ops",s:"NIST SP 800-53 Rev. 5 SI-2",
+q:"How quickly are critical security updates installed on university systems, and who gives permission to delay the installation?",
+a:"1) Set a deadline for installing critical security updates. 2) Install security updates within the deadline. 3) If there is an issue preventing installation: - Require approval from the responsible owner for the delay. - Set a new deadline. - Ensure the update is installed by the new deadline.",
+w:"Unpatched flaws are a common way ransomware gets in.",
+qa:"ما مدى سرعة تثبيت التحديثات الأمنية الحرجة على أنظمة الجامعة، ومن يمنح الإذن بتأجيل التثبيت؟",
+aa:"1) تحديد مهلة لتثبيت التحديثات الأمنية الحرجة. 2) تثبيت التحديثات الأمنية ضمن المهلة. 3) إذا وُجدت مشكلة تمنع التثبيت: - اشتراط موافقة المالك المسؤول على التأجيل. - تحديد مهلة جديدة. - التأكد من تثبيت التحديث قبل المهلة الجديدة.",
+wa:"الثغرات غير المعالجة من الطرق الشائعة لدخول برامج الفدية."},
+{id:33,d:4,r:"M",u:"M",t:"3m",tm:"soc",s:"NIST SP 800-53 Rev. 5 RA-5, CA-8",
+q:"Are vulnerability scans and penetration tests performed regularly on university systems?",
+a:"1) Schedule scans at least monthly and a penetration test at least yearly. 2) Track every finding to closure.",
+w:"Testing finds weaknesses before attackers do.",
+qa:"هل تُجرى عمليات فحص الثغرات واختبارات الاختراق بانتظام على أنظمة الجامعة؟",
+aa:"1) جدولة الفحص مرة شهريًا على الأقل واختبار اختراق مرة سنويًا على الأقل. 2) متابعة كل نتيجة حتى إغلاقها.",
+wa:"يكشف الاختبار نقاط الضعف قبل أن يكتشفها المهاجمون."},
+{id:34,d:4,r:"M",u:"M",t:"3m",tm:"soc",s:"NIST SP 800-53 Rev. 5 AU-6, SI-4",
+q:"Are security logs from university systems collected in one place and regularly reviewed, with alerts for suspicious activities?",
+a:"1) Collect security logs from university systems in one central location. 2) Define alert rules for suspicious activities. 3) Assign someone responsible for responding to alerts.",
+w:"Logs reveal attacks and support investigations.",
+qa:"هل تُجمع السجلات الأمنية لأنظمة الجامعة في مكان واحد وتُراجع بانتظام، مع تنبيهات للأنشطة المشبوهة؟",
+aa:"1) جمع السجلات الأمنية لأنظمة الجامعة في موقع مركزي واحد. 2) تحديد قواعد التنبيه للأنشطة المشبوهة. 3) تعيين مسؤول عن الاستجابة للتنبيهات.",
+wa:"تكشف السجلات الهجمات وتدعم التحقيقات."},
+{id:35,d:4,r:"H",u:"M",t:"3m",tm:"soc",s:"NIST SP 800-53 Rev. 5 IR-8, IR-3",
+q:"Does the university have a written plan for responding to security incidents for ransomware and data breaches, and has this plan been tested?",
+a:"1) Create a written incident response plan covering ransomware and data breaches. 2) Define the steps to follow and who is responsible for each step. 3) Test the plan regularly to ensure it works. 4) Update the plan based on the test results.",
+w:"Universities are frequent ransomware targets; a prepared team limits the damage.",
+qa:"هل لدى الجامعة خطة مكتوبة للاستجابة للحوادث الأمنية تشمل برامج الفدية وتسريب البيانات، وهل اختُبرت هذه الخطة؟",
+aa:"1) إعداد خطة مكتوبة للاستجابة للحوادث تشمل برامج الفدية وتسريب البيانات. 2) تحديد الخطوات الواجب اتباعها والمسؤول عن كل خطوة. 3) اختبار الخطة بانتظام للتأكد من فعاليتها. 4) تحديث الخطة بناءً على نتائج الاختبار.",
+wa:"الجامعات أهداف متكررة لبرامج الفدية؛ والفريق المستعد يحدّ من الضرر."},
+{id:36,d:4,r:"H",u:"H",t:"2w",tm:"bkp",s:"NIST SP 800-53 Rev. 5 CP-9",
+q:"Are university backups encrypted, accessible only to authorized users, and tested to ensure data can be recovered securely?",
+a:"1) Encrypt all university backups. 2) Allow only authorized users to access backups. 3) Keep an offline or immutable backup copy. 4) Perform and document regular restoration tests to ensure data can be recovered securely.",
+w:"Backups may contain a complete copy of the student database and must be protected like the live system.",
+qa:"هل النسخ الاحتياطية للجامعة مشفّرة، ولا يصل إليها إلا المستخدمون المخوّلون، ومختبرة للتأكد من إمكانية استعادة البيانات بأمان؟",
+aa:"1) تشفير جميع النسخ الاحتياطية للجامعة. 2) السماح للمستخدمين المخوّلين فقط بالوصول إلى النسخ الاحتياطية. 3) الاحتفاظ بنسخة احتياطية غير متصلة بالشبكة أو غير قابلة للتعديل. 4) إجراء اختبارات استعادة منتظمة وتوثيقها لضمان استعادة البيانات بأمان.",
+wa:"قد تحتوي النسخ الاحتياطية على نسخة كاملة من قاعدة بيانات الطلاب، ويجب حمايتها كالنظام الفعلي."},
+{id:37,d:4,r:"M",u:"M",t:"3m",tm:"ops",s:"NIST SP 800-53 Rev. 5 CP-2, CP-4, CP-10",
+q:"Does the university have a recovery plan in case of system failure?",
+a:"1) Create a plan for recovering failed systems. 2) Define the steps for restoring systems. 3) Test the recovery plan regularly.",
+w:"Helps restore university systems after failures.",
+qa:"هل لدى الجامعة خطة للتعافي في حال تعطل الأنظمة؟",
+aa:"1) إعداد خطة لاستعادة الأنظمة المتعطلة. 2) تحديد خطوات استعادة الأنظمة. 3) اختبار خطة التعافي بانتظام.",
+wa:"تساعد على استعادة أنظمة الجامعة بعد الأعطال."},
+{id:38,d:4,r:"M",u:"M",t:"3m",tm:"soc",s:"NIST SP 800-53 Rev. 5 IR-6",
+q:"Do students and staff know how to report a security incident?",
+a:"1) Provide a clear method for reporting security incidents. 2) Inform students and staff about how to report incidents. 3) Assign someone responsible for handling reported incidents.",
+w:"Helps the university detect and respond to incidents quickly.",
+qa:"هل يعرف الطلاب والموظفون كيفية الإبلاغ عن حادث أمني؟",
+aa:"1) توفير وسيلة واضحة للإبلاغ عن الحوادث الأمنية. 2) توعية الطلاب والموظفين بكيفية الإبلاغ عن الحوادث. 3) تعيين مسؤول عن معالجة الحوادث المُبلَّغ عنها.",
+wa:"يساعد الجامعة على اكتشاف الحوادث والاستجابة لها بسرعة."},
+{id:39,d:4,r:"H",u:"H",t:"2w",tm:"soc",s:"NIST SP 800-53 Rev. 5 SI-3",
+q:"Are university computers protected against malware?",
+a:"1) Install anti-malware software on university computers. 2) Keep the software updated. 3) Perform regular malware scans.",
+w:"Protects university computers and data against malware.",
+qa:"هل حواسيب الجامعة محمية من البرمجيات الخبيثة؟",
+aa:"1) تثبيت برامج مكافحة البرمجيات الخبيثة على حواسيب الجامعة. 2) الحفاظ على تحديث هذه البرامج. 3) إجراء فحوصات منتظمة للبرمجيات الخبيثة.",
+wa:"يحمي حواسيب الجامعة وبياناتها من البرمجيات الخبيثة."},
+{id:40,d:4,r:"H",u:"H",t:"2w",tm:"soc",s:"NIST SP 800-53 Rev. 5 SC-5, SI-4",
+q:"Are university systems protected against DoS and DDoS attacks?",
+a:"1) Monitor network traffic. 2) Detect and filter malicious traffic. 3) Implement protection against DoS and DDoS attacks.",
+w:"Helps keep university systems available during attacks.",
+qa:"هل أنظمة الجامعة محمية من هجمات حجب الخدمة (DoS) وحجب الخدمة الموزّع (DDoS)؟",
+aa:"1) مراقبة حركة بيانات الشبكة. 2) اكتشاف حركة البيانات الخبيثة وتصفيتها. 3) تطبيق الحماية من هجمات DoS وDDoS.",
+wa:"يساعد على إبقاء أنظمة الجامعة متاحة أثناء الهجمات."}
+];
+
+const CONTROLS = {
+"IA-2":["Identification and Authentication (Organizational Users)","تحديد هوية مستخدمي المؤسسة والتحقق منها"],
+"IA-2(1)":["Multi-Factor Authentication to Privileged Accounts","المصادقة متعددة العوامل للحسابات ذات الصلاحيات المميزة"],
+"AC-2":["Account Management","إدارة الحسابات"],
+"AC-2(9)":["Restrictions on Use of Shared and Group Accounts","تقييد استخدام الحسابات المشتركة والجماعية"],
+"AC-3":["Access Enforcement","فرض ضوابط الوصول"],
+"AC-5":["Separation of Duties","الفصل بين المهام"],
+"AC-6":["Least Privilege","مبدأ الحد الأدنى من الصلاحيات"],
+"AC-6(1)":["Authorize Access to Security Functions","تفويض الوصول إلى وظائف الأمان"],
+"AC-7":["Unsuccessful Logon Attempts","محاولات تسجيل الدخول الفاشلة"],
+"AC-11":["Device Lock","قفل الجهاز"],
+"AC-17(2)":["Remote Access — Protection of Confidentiality and Integrity Using Encryption","الوصول عن بُعد — حماية السرية والسلامة بالتشفير"],
+"AC-18":["Wireless Access","الوصول اللاسلكي"],
+"AC-18(1)":["Wireless Access — Authentication and Encryption","الوصول اللاسلكي — المصادقة والتشفير"],
+"PS-4":["Personnel Termination","إنهاء خدمة الموظفين"],
+"SC-4":["Information in Shared System Resources","المعلومات في موارد النظام المشتركة"],
+"SC-5":["Denial-of-Service Protection","الحماية من حجب الخدمة"],
+"SC-7":["Boundary Protection","حماية حدود الشبكة"],
+"SC-7(5)":["Deny by Default — Allow by Exception","الرفض افتراضيًا — السماح بالاستثناء"],
+"SC-8(1)":["Transmission Confidentiality — Cryptographic Protection","سرية النقل — الحماية بالتشفير"],
+"SC-12":["Cryptographic Key Establishment and Management","إنشاء مفاتيح التشفير وإدارتها"],
+"SC-17":["Public Key Infrastructure Certificates","شهادات البنية التحتية للمفاتيح العامة"],
+"SC-28":["Protection of Information at Rest","حماية المعلومات المخزنة"],
+"SC-28(1)":["Information at Rest — Cryptographic Protection","المعلومات المخزنة — الحماية بالتشفير"],
+"SC-39":["Process Isolation","عزل العمليات"],
+"SI-2":["Flaw Remediation","معالجة الثغرات"],
+"SI-3":["Malicious Code Protection","الحماية من الشيفرات الخبيثة"],
+"SI-4":["System Monitoring","مراقبة النظام"],
+"SI-7":["Software, Firmware, and Information Integrity","سلامة البرمجيات والبرامج الثابتة والمعلومات"],
+"AU-6":["Audit Record Review, Analysis, and Reporting","مراجعة سجلات التدقيق وتحليلها والإبلاغ عنها"],
+"AU-10":["Non-repudiation","عدم الإنكار"],
+"CA-8":["Penetration Testing","اختبار الاختراق"],
+"CM-7":["Least Functionality","الحد الأدنى من الوظائف"],
+"CM-8":["System Component Inventory","جرد مكونات النظام"],
+"CP-2":["Contingency Plan","خطة الطوارئ"],
+"CP-4":["Contingency Plan Testing","اختبار خطة الطوارئ"],
+"CP-9":["System Backup","النسخ الاحتياطي للنظام"],
+"CP-10":["System Recovery and Reconstitution","استعادة النظام وإعادة بنائه"],
+"IR-3":["Incident Response Testing","اختبار الاستجابة للحوادث"],
+"IR-4":["Incident Handling","معالجة الحوادث"],
+"IR-6":["Incident Reporting","الإبلاغ عن الحوادث"],
+"IR-8":["Incident Response Plan","خطة الاستجابة للحوادث"],
+"RA-5":["Vulnerability Monitoring and Scanning","مراقبة الثغرات وفحصها"],
+"§6.1.1":["RFC 5280 — Certification path validation inputs","RFC 5280 — مدخلات التحقق من مسار الشهادات"],
+"§6.1.3":["RFC 5280 — Basic certificate processing (signature, validity, revocation)","RFC 5280 — المعالجة الأساسية للشهادة (التوقيع، الصلاحية، الإلغاء)"]
+};
+
+const GLOSSARY = [
+ ["MFA","Multi-factor authentication: a password plus a second proof such as a phone code or security key.","المصادقة متعددة العوامل: كلمة مرور مع دليل ثانٍ مثل رمز على الهاتف أو مفتاح أمان."],
+ ["VPN","Virtual private network: an encrypted tunnel for connecting to internal systems from outside campus.","الشبكة الافتراضية الخاصة: نفق مشفّر للاتصال بالأنظمة الداخلية من خارج الحرم الجامعي."],
+ ["TLS","Transport Layer Security: the protocol that encrypts data in transit (the “https” lock).","بروتوكول أمن طبقة النقل: يشفّر البيانات أثناء انتقالها (قفل https)."],
+ ["HSM","Hardware security module: tamper-resistant hardware that stores and uses encryption keys.","وحدة أمان مادية: جهاز مقاوم للعبث يخزّن مفاتيح التشفير ويستخدمها."],
+ ["ARP","Address Resolution Protocol: maps IP addresses to device (MAC) addresses on a local network.","بروتوكول تحليل العناوين: يربط عناوين IP بعناوين الأجهزة (MAC) في الشبكة المحلية."],
+ ["DDoS","Distributed denial-of-service: many machines flooding a service so real users can’t reach it.","حجب الخدمة الموزّع: إغراق خدمة من أجهزة كثيرة حتى لا يصل إليها المستخدمون الحقيقيون."],
+ ["DoS","Denial-of-service: an attack that makes a system unavailable by overwhelming it.","حجب الخدمة: هجوم يجعل النظام غير متاح عبر إغراقه بالطلبات."],
+ ["WPA3","Current Wi-Fi security standard; the Enterprise mode gives each user individual credentials.","معيار أمان الواي فاي الحالي؛ ويمنح وضع Enterprise كل مستخدم بيانات دخول فردية."],
+ ["PKI","Public key infrastructure: the certificates and authorities that make digital signatures trustworthy.","البنية التحتية للمفاتيح العامة: الشهادات والجهات التي تجعل التوقيعات الرقمية موثوقة."],
+ ["ransomware","Malware that encrypts an organisation’s files and demands payment to unlock them.","برمجيات خبيثة تشفّر ملفات المؤسسة وتطلب فدية لفك تشفيرها."],
+ ["برامج الفدية","Malware that encrypts an organisation’s files and demands payment to unlock them.","برمجيات خبيثة تشفّر ملفات المؤسسة وتطلب فدية لفك تشفيرها."],
+ ["penetration test","An authorised simulated attack to find weaknesses before real attackers do.","هجوم محاكى ومصرّح به لاكتشاف نقاط الضعف قبل المهاجمين الحقيقيين."],
+ ["اختبار اختراق","An authorised simulated attack to find weaknesses before real attackers do.","هجوم محاكى ومصرّح به لاكتشاف نقاط الضعف قبل المهاجمين الحقيقيين."],
+ ["memory dumps","A snapshot of a program’s memory, often taken for debugging — it may hold secrets in plain text.","لقطة من ذاكرة البرنامج تُؤخذ غالبًا للتصحيح، وقد تحتوي على أسرار غير مشفّرة."],
+ ["hashing","A one-way fingerprint of data; any change to the data changes the fingerprint.","بصمة أحادية الاتجاه للبيانات؛ أي تغيير في البيانات يغيّر البصمة."],
+ ["rogue access point","A Wi-Fi access point installed without approval, creating a back door into the network.","نقطة وصول واي فاي مُركّبة دون موافقة، تُنشئ بابًا خلفيًا إلى الشبكة."]
+];
+
+const STANDARDS = [
+ {n:"NIST SP 800-53 Rev. 5",en:"Widely used catalog of security controls with exact IDs (e.g., AC-2, SC-12), so each audit item is traceable. Universities that handle federal research data follow NIST SP 800-171, which is derived from it. Used here as the primary reference.",ar:"كتالوج واسع الاستخدام لضوابط الأمان بمعرّفات دقيقة (مثل AC-2 وSC-12)، ما يجعل كل بند تدقيق قابلًا للتتبع. وتتبع الجامعات التي تتعامل مع بيانات أبحاث فيدرالية معيار NIST SP 800-171 المشتق منه. يُستخدم هنا مرجعًا رئيسيًا.",url:"https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",primary:true},
+ {n:"RFC 5280",en:"Internet standard for X.509 certificates and certificate path validation (§6.1). Used for the signed-transcript item.",ar:"معيار الإنترنت لشهادات X.509 والتحقق من مسار الشهادات (القسم 6.1). يُستخدم في بند كشوف الدرجات الموقّعة.",url:"https://www.rfc-editor.org/rfc/rfc5280"},
+ {n:"ISO/IEC 27001:2022",en:"International information security management standard (Annex A controls). Secondary reference.",ar:"المعيار الدولي لإدارة أمن المعلومات (ضوابط الملحق A). مرجع ثانوي.",url:"https://www.iso.org/standard/27001"},
+ {n:"CIS Controls v8",en:"Practical prioritized safeguards. Secondary reference.",ar:"ضمانات عملية مرتبة حسب الأولوية. مرجع ثانوي.",url:"https://www.cisecurity.org/controls/cis-controls-list"},
+ {n:"FERPA (34 CFR Part 99)",en:"US law protecting student education records; basis for access limits and vendor “school official” terms.",ar:"قانون أمريكي يحمي السجلات التعليمية للطلاب؛ وهو أساس قيود الوصول وشروط \"مسؤول المدرسة\" للموردين.",url:"https://www.ecfr.gov/current/title-34/subtitle-A/part-99"},
+ {n:"GLBA Safeguards Rule (16 CFR Part 314)",en:"Applies to financial-aid data handled by US higher-education institutions.",ar:"تنطبق على بيانات المساعدات المالية التي تتعامل معها مؤسسات التعليم العالي الأمريكية.",url:"https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"},
+ {n:"EDUCAUSE HECVAT",en:"Higher-education vendor security assessment questionnaire.",ar:"استبيان تقييم أمان الموردين في التعليم العالي.",url:"https://www.educause.edu/hecvat"},
+ {n:"NIST SP 800-57 Part 1 Rev. 5",en:"Key management guidance (generation, storage, rotation, revocation).",ar:"إرشادات إدارة المفاتيح (التوليد، التخزين، التدوير، الإلغاء).",url:"https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"},
+ {n:"Egypt Personal Data Protection Law No. 151 of 2020",en:"Local personal-data law relevant to a university in Egypt. No link added: verify the article numbers before citing.",ar:"قانون حماية البيانات الشخصية المحلي ذو الصلة بجامعة في مصر. لم يُضف رابط: تحقق من أرقام المواد قبل الاستشهاد بها.",url:null}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+const T = {
+ en:{appTitle:"University Cybersecurity Audit",appSub:"Education sector · Interactive checklist",eyebrow:"Live audit workspace",
+  heroTitle:"University <em>Cybersecurity</em> Audit Checklist",
+  heroLead:"Ask each question, mark it Met or Gap, and watch the priority list and summary update in real time. Hover any control ID or underlined term for a quick explanation; open any item for full details.",
+  questions:"questions",domains:"domains",perDomain:"per domain",standard:"NIST SP 800-53 Rev. 5",
+  assessed:"assessed",met:"Met",gaps:"Gaps",gap:"Gap",unassessed:"Unassessed",highGaps:"High-risk gaps",
+  tabChecklist:"Checklist",tabPriority:"Priority List",tabSummary:"Summary",tabStandards:"Standards",tabGuide:"How to use",
+  search:"Search questions, controls, teams…",hideDone:"Hide completed",fStatus:"Status",fRisk:"Risk",fUrg:"Urgency",clear:"Clear filters",all:"All",
+  H:"High",M:"Medium",L:"Low",imm:"Immediate","2w":"1–2 Weeks","3m":"1–3 Months","6m":"3–6 Months",
+  risk:"Risk",urgency:"Urgency",team:"Responsible team",domain:"Domain",why:"Why it matters",actions:"Proposed actions if a gap exists",controls:"Standard & control",notes:"Auditor notes & evidence",notesPh:"Record evidence, interview notes, document references…",
+  details:"Details",prev:"Previous",next:"Next",close:"Close",
+  hiddenN:n=>`${n} completed item${n===1?"":"s"} hidden`,showThem:"Show them",
+  toastMet:id=>`Q${id} marked Met`,toastGap:id=>`Q${id} logged as a gap → Priority List`,toastUn:id=>`Q${id} reset to Unassessed`,undo:"Undo",
+  emptyT:"Nothing to show here",emptyP:"No questions match your filters, or they’re all completed and hidden.",
+  allDone:"All 40 questions assessed — audit complete!",
+  pTitle:"Priority List — confirmed gaps",pSub:"Automatically ordered by urgency, then risk. Only items marked Gap appear.",
+  confirmed:n=>`Confirmed gaps: ${n}`,rank:"Rank",question:"Audit question",
+  pEmptyT:"No confirmed gaps yet",pEmptyP:"Mark a question as Gap in the checklist and it will be ranked here instantly.",goCheck:"Go to checklist",
+  sTitle:"Progress by domain",sSub:"Click a domain to jump to its questions.",total:"Total",pct:"% assessed",
+  rTitle:"Confirmed gaps by risk",rSub:"How serious are the open issues?",compliance:"Compliance rate",complianceSub:"Met ÷ assessed questions",
+  stdTitle:"Reference standards",stdSub:"The frameworks behind every audit question. Links open the official source in a new tab.",
+  ctlTitle:"Controls used in this checklist",ctlSub:"Click a control to filter the checklist to the questions that cite it.",
+  open:"Open source",verify:"Verify article numbers before citing",items:n=>`${n} question${n===1?"":"s"}`,
+  g1t:"Ask",g1p:"Ask each audit question to the responsible team. Click a question to open its full details.",
+  g2t:"Set status",g2p:"Choose Unassessed, Met or Gap. Completed items can be hidden automatically.",
+  g3t:"Prioritise",g3p:"Open the Priority List: confirmed gaps are ranked automatically by urgency, then risk.",
+  g4t:"Review",g4p:"The Summary shows progress by domain and confirmed gaps by risk. Export to CSV or print when done.",
+  gNote:"Your progress is saved in this browser automatically. Use the language switch at the top to work in English or Arabic at any time — statuses and notes are shared between both.",
+  keysT:"Keyboard shortcuts",k1:"Focus search",k2:"Close pop-up",k3:"Previous / next question in pop-up",k4:"Mark Met / Gap / Unassessed in pop-up",
+  tipTheme:"Switch light / dark theme",tipExport:"Download results as CSV (opens in Excel)",tipPrint:"Print or save as PDF",tipReset:"Reset all statuses and notes",
+  resetT:"Reset the audit?",resetP:"All statuses and notes will be cleared. This can’t be undone.",resetYes:"Yes, reset",cancel:"Cancel",resetDone:"Audit reset",
+  clickOpen:"Click to open the official reference",exported:"CSV downloaded",filtered:c=>`Filtered by control ${c}`,
+  footer:"University Cybersecurity Audit Checklist · Primary reference: NIST SP 800-53 Rev. 5"},
+ ar:{appTitle:"تدقيق الأمن السيبراني للجامعة",appSub:"قطاع التعليم · قائمة تحقق تفاعلية",eyebrow:"مساحة تدقيق مباشرة",
+  heroTitle:"قائمة تدقيق <em>الأمن السيبراني</em> للجامعة",
+  heroLead:"اطرح كل سؤال، وحدّد ما إذا كان مستوفًى أو فيه فجوة، وشاهد قائمة الأولويات والملخص يتحدثان لحظيًا. مرّر المؤشر فوق أي رمز ضابط أو مصطلح مسطّر لعرض شرح سريع، وافتح أي بند لعرض تفاصيله كاملة.",
+  questions:"سؤالًا",domains:"مجالات",perDomain:"لكل مجال",standard:"NIST SP 800-53 Rev. 5",
+  assessed:"تم تقييمه",met:"مستوفى",gaps:"فجوات",gap:"فجوة",unassessed:"لم يُقيَّم",highGaps:"فجوات عالية الخطورة",
+  tabChecklist:"قائمة التحقق",tabPriority:"قائمة الأولويات",tabSummary:"الملخص",tabStandards:"المعايير",tabGuide:"طريقة الاستخدام",
+  search:"ابحث في الأسئلة أو الضوابط أو الفرق…",hideDone:"إخفاء المكتمل",fStatus:"الحالة",fRisk:"الخطورة",fUrg:"الاستعجال",clear:"مسح عوامل التصفية",all:"الكل",
+  H:"عالية",M:"متوسطة",L:"منخفضة",imm:"فوري","2w":"1–2 أسبوع","3m":"1–3 أشهر","6m":"3–6 أشهر",
+  risk:"الخطورة",urgency:"الاستعجال",team:"الفريق المسؤول",domain:"المجال",why:"لماذا يهم",actions:"الإجراءات المقترحة عند وجود فجوة",controls:"المعيار والضابط",notes:"ملاحظات المدقق والأدلة",notesPh:"سجّل الأدلة وملاحظات المقابلات ومراجع الوثائق…",
+  details:"التفاصيل",prev:"السابق",next:"التالي",close:"إغلاق",
+  hiddenN:n=>`تم إخفاء ${n} من البنود المكتملة`,showThem:"إظهارها",
+  toastMet:id=>`السؤال ${id}: مستوفى`,toastGap:id=>`السؤال ${id}: سُجّل كفجوة ← قائمة الأولويات`,toastUn:id=>`السؤال ${id}: أُعيد إلى لم يُقيَّم`,undo:"تراجع",
+  emptyT:"لا يوجد ما يُعرض هنا",emptyP:"لا توجد أسئلة تطابق عوامل التصفية، أو أنها جميعًا مكتملة ومخفية.",
+  allDone:"تم تقييم جميع الأسئلة الأربعين — اكتمل التدقيق!",
+  pTitle:"قائمة الأولويات — الفجوات المؤكدة",pSub:"مرتبة تلقائيًا حسب الاستعجال ثم الخطورة. تظهر هنا فقط البنود المحددة كفجوة.",
+  confirmed:n=>`الفجوات المؤكدة: ${n}`,rank:"الترتيب",question:"سؤال التدقيق",
+  pEmptyT:"لا توجد فجوات مؤكدة بعد",pEmptyP:"حدّد أي سؤال كفجوة في قائمة التحقق وسيُرتَّب هنا فورًا.",goCheck:"الانتقال إلى قائمة التحقق",
+  sTitle:"التقدم حسب المجال",sSub:"انقر على أي مجال للانتقال إلى أسئلته.",total:"الإجمالي",pct:"نسبة التقييم",
+  rTitle:"الفجوات المؤكدة حسب الخطورة",rSub:"ما مدى خطورة المشكلات المفتوحة؟",compliance:"نسبة الامتثال",complianceSub:"المستوفى ÷ الأسئلة المقيّمة",
+  stdTitle:"المعايير المرجعية",stdSub:"الأطر التي يستند إليها كل سؤال تدقيق. تفتح الروابط المصدر الرسمي في علامة تبويب جديدة.",
+  ctlTitle:"الضوابط المستخدمة في هذه القائمة",ctlSub:"انقر على أي ضابط لتصفية قائمة التحقق إلى الأسئلة التي تستشهد به.",
+  open:"فتح المصدر",verify:"تحقق من أرقام المواد قبل الاستشهاد",items:n=>`${n} ${n===1?"سؤال":n===2?"سؤالان":n<=10?"أسئلة":"سؤالًا"}`,
+  g1t:"اسأل",g1p:"اطرح كل سؤال تدقيق على الفريق المسؤول. انقر على السؤال لفتح تفاصيله كاملة.",
+  g2t:"حدّد الحالة",g2p:"اختر: لم يُقيَّم أو مستوفى أو فجوة. يمكن إخفاء البنود المكتملة تلقائيًا.",
+  g3t:"رتّب الأولويات",g3p:"افتح قائمة الأولويات: تُرتَّب الفجوات المؤكدة تلقائيًا حسب الاستعجال ثم الخطورة.",
+  g4t:"راجِع",g4p:"يعرض الملخص التقدم حسب المجال والفجوات المؤكدة حسب الخطورة. صدّر النتائج بصيغة CSV أو اطبعها عند الانتهاء.",
+  gNote:"يُحفظ تقدمك تلقائيًا في هذا المتصفح. استخدم مفتاح اللغة في الأعلى للعمل بالعربية أو الإنجليزية في أي وقت — الحالات والملاحظات مشتركة بين اللغتين.",
+  keysT:"اختصارات لوحة المفاتيح",k1:"الانتقال إلى البحث",k2:"إغلاق النافذة المنبثقة",k3:"السؤال السابق / التالي في النافذة",k4:"تحديد مستوفى / فجوة / لم يُقيَّم في النافذة",
+  tipTheme:"التبديل بين الوضع الفاتح والداكن",tipExport:"تنزيل النتائج بصيغة CSV (تُفتح في Excel)",tipPrint:"طباعة أو حفظ بصيغة PDF",tipReset:"إعادة ضبط جميع الحالات والملاحظات",
+  resetT:"إعادة ضبط التدقيق؟",resetP:"سيتم مسح جميع الحالات والملاحظات. لا يمكن التراجع عن ذلك.",resetYes:"نعم، أعد الضبط",cancel:"إلغاء",resetDone:"تمت إعادة ضبط التدقيق",
+  clickOpen:"انقر لفتح المرجع الرسمي",exported:"تم تنزيل ملف CSV",filtered:c=>`تمت التصفية حسب الضابط ${c}`,
+  footer:"قائمة تدقيق الأمن السيبراني للجامعة · المرجع الرئيسي: NIST SP 800-53 Rev. 5"}
+};
+const UL = {H:3,M:2,L:1}, TF = {imm:4,"2w":3,"3m":2,"6m":1};
+const NIST_URL = "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final";
+const ICONS = {
+ key:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2m-4 4l3 3m-6-0l2 2"/></svg>',
+ wifi:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M2 9a15 15 0 0120 0"/><circle cx="12" cy="19.5" r="1"/></svg>',
+ lock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
+ shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M12 8v4m0 4h.01"/></svg>',
+ sun:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>',
+ info:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>',
+ ext:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14L21 3M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5"/></svg>',
+ check:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+ alert:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6m0 4h.01"/></svg>',
+ circle:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="8"/></svg>',
+ open:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+ note:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h16v12H8l-4 4z"/></svg>',
+ chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+ l:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ r:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+ x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+
+/* ---------- state ---------- */
+const KEY = "uni-cyber-audit-v1";
+let S = {status:{},notes:{},lang:"en",theme:"dark",hide:true,view:"checklist",fs:"all",fr:"all",fu:"all",dom:0,ctl:null,closed:{}};
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+S.ctl = null;
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const st = id => S.status[id] || "U";
+const L = () => T[S.lang];
+const tx = (en, ar) => S.lang === "ar" ? ar : en;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const byId = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+
+/* ---------- helpers ---------- */
+function ctlTokens(s){
+  const nist = (s.split(";")[0].match(/[A-Z]{2}-\d+(\(\d+\))?/g) || []);
+  const rfc = (s.match(/§[\d.]+/g) || []);
+  return nist.map(c=>({c,url:NIST_URL,src:"NIST SP 800-53 Rev. 5"})).concat(rfc.map(c=>({c,url:"https://www.rfc-editor.org/rfc/rfc5280#section-"+c.slice(1),src:"RFC 5280"})));
+}
+function ctlName(c){ const n = CONTROLS[c]; return n ? tx(n[0], n[1]) : c; }
+const GL = GLOSSARY.slice().sort((a,b)=>b[0].length-a[0].length);
+const glRe = new RegExp("(" + GL.map(g=>{const e=g[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return /[a-z]/i.test(g[0]) ? "\\b"+e+"\\b" : e;}).join("|") + ")","gi");
+function gloss(text){
+  return esc(text).replace(glRe, m => {
+    const g = GL.find(x=>x[0].toLowerCase()===m.toLowerCase());
+    return g ? `<span class="term" tabindex="0" data-tt="${esc(g[0])}" data-tb="${esc(tx(g[1],g[2]))}">${m}</span>` : m;
+  });
+}
+function parseActions(a){
+  const parts = a.split(/\s*(?=\b\d\)\s)/).map(p=>p.replace(/^\d\)\s*/,"").trim()).filter(Boolean);
+  return parts.map(p=>{ const sub = p.split(/\s+-\s+/); return {main:sub[0], sub:sub.slice(1)}; });
+}
+function riskPill(r){ return `<span class="pill ${r}"><span class="dot" style="background:currentColor"></span>${L().risk}: ${L()[r]}</span>`; }
+function urgPill(i){ return `<span class="pill ${i.u}">⏱ ${L()[i.u]} · ${L()[i.t]}</span>`; }
+function counts(list){ const c={U:0,M:0,G:0}; list.forEach(i=>c[st(i.id)]++); return c; }
+function rankedGaps(){
+  return ITEMS.filter(i=>st(i.id)==="G").sort((a,b)=> UL[b.u]-UL[a.u] || UL[b.r]-UL[a.r] || TF[b.t]-TF[a.t] || a.id-b.id);
+}
+function matches(i){
+  if(S.dom && i.d!==S.dom) return false;
+  if(S.fs!=="all" && st(i.id)!==S.fs) return false;
+  if(S.fr!=="all" && i.r!==S.fr) return false;
+  if(S.fu!=="all" && i.u!==S.fu) return false;
+  if(S.ctl && !ctlTokens(i.s).some(t=>t.c===S.ctl)) return false;
+  const q = ($("#q").value||"").trim().toLowerCase();
+  if(q){
+    const hay = [i.q,i.qa,i.a,i.aa,i.w,i.wa,i.s,TEAMS[i.tm].en,TEAMS[i.tm].ar,"q"+i.id,String(i.id)].join(" ").toLowerCase();
+    if(!q.split(/\s+/).every(w=>hay.includes(w))) return false;
+  }
+  return true;
+}
+
+/* ---------- static i18n ---------- */
+function applyLang(){
+  const t = L();
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = S.lang==="ar" ? "rtl" : "ltr";
+  document.title = t.appTitle + " — " + (S.lang==="ar"?"قائمة تحقق":"Checklist");
+  document.querySelectorAll("[data-i]").forEach(e=>{ const v=t[e.dataset.i]; if(typeof v==="string") e.textContent=v; });
+  document.querySelectorAll("[data-ih]").forEach(e=>{ e.innerHTML = t[e.dataset.ih]; });
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===S.lang));
+  $("#q").placeholder = t.search;
+  const per = ITEMS.length/DOMAINS.length;
+  $("#heroTags").innerHTML = `<span class="tag"><b>${ITEMS.length}</b> ${t.questions}</span><span class="tag"><b>${DOMAINS.length}</b> ${t.domains}</span><span class="tag"><b>${per}</b> ${t.perDomain}</span><span class="tag">${t.standard}</span>`;
+  $("#themeBtn").innerHTML = S.theme==="dark" ? ICONS.sun : ICONS.moon;
+}
+
+/* ---------- render ---------- */
+function renderAll(){ applyLang(); renderStats(); renderDomains(); renderFilters(); renderList(); renderView(); }
+
+function renderStats(){
+  const c = counts(ITEMS), n = ITEMS.length, C = 402.1;
+  const pm = c.M/n, pg = c.G/n;
+  $("#ringMet").style.strokeDashoffset = C*(1-pm);
+  const g = $("#ringGap"); g.style.strokeDashoffset = C*(1-pg); g.style.transform = `rotate(${pm*360}deg)`; g.style.transformOrigin = "75px 75px";
+  $("#pct").textContent = Math.round((c.M+c.G)/n*100) + "%";
+  $("#kMet").textContent = c.M; $("#kGap").textContent = c.G; $("#kUn").textContent = c.U;
+  $("#kHi").textContent = ITEMS.filter(i=>st(i.id)==="G"&&i.r==="H").length;
+  $("#gapBadge").textContent = c.G; $("#gapBadge").style.display = c.G ? "" : "none";
+}
+
+function renderDomains(){
+  $("#domains").innerHTML = DOMAINS.map(d=>{
+    const its = ITEMS.filter(i=>i.d===d.n), c = counts(its), n = its.length;
+    return `<button type="button" class="dom" data-dom="${d.n}" aria-pressed="${S.dom===d.n}">
+      <div class="h"><span class="ic">${ICONS[d.icon]}</span><div><b>${d.n}. ${esc(tx(d.en,d.ar))}</b><small>${c.M+c.G}/${n} · ${Math.round((c.M+c.G)/n*100)}%</small></div></div>
+      <div class="bar"><i class="m" style="width:${c.M/n*100}%"></i><i class="g" style="width:${c.G/n*100}%"></i></div></button>`;
+  }).join("");
+}
+
+function segHTML(cur, opts){
+  return opts.map(o=>`<button type="button" data-v="${o.v}" aria-pressed="${cur===o.v}">${o.dot?`<span class="dot" style="background:${o.dot}"></span>`:""}${esc(o.l)}</button>`).join("");
+}
+function renderFilters(){
+  const t = L();
+  $("#fStatus").innerHTML = segHTML(S.fs,[{v:"all",l:t.all},{v:"U",l:t.unassessed,dot:"var(--un)"},{v:"M",l:t.met,dot:"var(--met)"},{v:"G",l:t.gap,dot:"var(--gap)"}]);
+  $("#fRisk").innerHTML = segHTML(S.fr,[{v:"all",l:t.all},{v:"H",l:t.H,dot:"var(--hi)"},{v:"M",l:t.M,dot:"var(--md)"},{v:"L",l:t.L,dot:"var(--lo)"}]);
+  $("#fUrg").innerHTML = segHTML(S.fu,[{v:"all",l:t.all},{v:"H",l:t.H},{v:"M",l:t.M},{v:"L",l:t.L}]);
+  $("#hideSw").setAttribute("aria-checked", S.hide);
+  const any = S.fs!=="all"||S.fr!=="all"||S.fu!=="all"||S.dom||S.ctl||$("#q").value;
+  $("#clearF").style.visibility = any ? "visible" : "hidden";
+}
+
+function cardHTML(i){
+  const t = L(), s = st(i.id);
+  const ctls = ctlTokens(i.s).map(x=>`<a class="ctl" href="${x.url}" target="_blank" rel="noopener" data-tt="${esc(x.c)}" data-tb="${esc(ctlName(x.c))}" data-th="${esc(x.src+' — '+t.clickOpen)}">${esc(x.c)}</a>`).join("");
+  const note = (S.notes[i.id]||"").trim() ? `<span class="hasnote">${ICONS.note}${S.lang==="ar"?"ملاحظة":"Note"}</span>` : "";
+  return `<article class="card s-${s}" data-id="${i.id}">
+    <div class="qid">Q${pad(i.id)}</div>
+    <div>
+      <p class="q" data-open="${i.id}">${gloss(tx(i.q,i.qa))}</p>
+      <div class="meta">${riskPill(i.r)}${urgPill(i)}<span class="pill">👥 ${esc(tx(TEAMS[i.tm].en,TEAMS[i.tm].ar))}</span>${ctls}
+        <button type="button" class="why" data-tt="${esc(t.why)}" data-tb="${esc(tx(i.w,i.wa))}">${ICONS.info}${t.why}</button>${note}</div>
+    </div>
+    <div class="right">
+      <div class="status" role="group" aria-label="Status">
+        <button type="button" class="U" data-set="U" aria-pressed="${s==="U"}">${ICONS.circle}${t.unassessed}</button>
+        <button type="button" class="M" data-set="M" aria-pressed="${s==="M"}">${ICONS.check}${t.met}</button>
+        <button type="button" class="G" data-set="G" aria-pressed="${s==="G"}">${ICONS.alert}${t.gap}</button>
+      </div>
+      <button type="button" class="more" data-open="${i.id}">${ICONS.open}${t.details}</button>
+    </div>
+  </article>`;
+}
+
+function renderList(){
+  const t = L();
+  const shown = ITEMS.filter(matches);
+  const visible = shown.filter(i=>!(S.hide && st(i.id)!=="U" && S.fs==="all"));
+  const hiddenCount = shown.length - visible.length;
+  $("#hiddenbar").innerHTML = (hiddenCount ? `<div class="hiddenbar"><span>✓ ${t.hiddenN(hiddenCount)}</span><button type="button" id="showHidden">${t.showThem}</button></div>` : "")
+    + (S.ctl ? `<div class="hiddenbar"><span>🔎 ${t.filtered(S.ctl)} — ${esc(ctlName(S.ctl))}</span><button type="button" id="clearCtl">${t.clear}</button></div>` : "");
+  if(!visible.length){
+    const done = counts(ITEMS).U===0;
+    $("#list").innerHTML = `<div class="empty"><div class="big">${done?"🎉":"🗂️"}</div><h3>${done?t.allDone:t.emptyT}</h3><p>${done?"":t.emptyP}</p></div>`;
+    return;
+  }
+  $("#list").innerHTML = DOMAINS.filter(d=>visible.some(i=>i.d===d.n)).map(d=>{
+    const its = visible.filter(i=>i.d===d.n);
+    return `<div class="sec ${S.closed[d.n]?"closed":""}" data-sec="${d.n}">
+      <button type="button" class="sech" data-toggle="${d.n}" aria-expanded="${!S.closed[d.n]}"><span class="chev">${ICONS.chev}</span><h2>${d.n}. ${esc(tx(d.en,d.ar))}</h2><span class="n">${its.length}</span><span class="ln"></span></button>
+      <div class="list">${its.map(cardHTML).join("")}</div></div>`;
+  }).join("");
+}
+
+function renderView(){
+  ["checklist","priority","summary","standards","guide"].forEach(v=>{ $("#v-"+v).hidden = v!==S.view; });
+  document.querySelectorAll("#nav [data-view]").forEach(b=>b.setAttribute("aria-selected", b.dataset.view===S.view));
+  if(S.view==="priority") renderPriority();
+  if(S.view==="summary") renderSummary();
+  if(S.view==="standards") renderStandards();
+  if(S.view==="guide") renderGuide();
+}
+
+function renderPriority(){
+  const t = L(), g = rankedGaps();
+  let h = `<h2 class="t">${t.pTitle}</h2><p class="t">${t.pSub}</p><p class="t"><b style="color:var(--gap)">${t.confirmed(g.length)}</b></p>`;
+  if(!g.length){
+    h += `<div class="empty" style="margin-top:16px"><div class="big">🛡️</div><h3>${t.pEmptyT}</h3><p>${t.pEmptyP}</p><button type="button" class="tbtn" data-goview="checklist" style="margin-top:8px">${t.goCheck}</button></div>`;
+  } else {
+    h += `<table class="ptable"><thead><tr><th>${t.rank}</th><th>ID</th><th>${t.question}</th><th>${t.risk}</th><th>${t.urgency}</th><th class="hide-sm">${t.team}</th></tr></thead><tbody>` +
+    g.map((i,k)=>`<tr class="row" data-open="${i.id}" tabindex="0"><td><div class="rank">${k+1}</div></td><td style="font-family:var(--mono);color:var(--ink3)">Q${pad(i.id)}</td>
+      <td><b style="font-weight:500">${esc(tx(i.q,i.qa))}</b><div style="font-size:12px;color:var(--ink3);margin-top:3px">${i.d}. ${esc(tx(DOMAINS[i.d-1].en,DOMAINS[i.d-1].ar))}</div></td>
+      <td>${riskPill(i.r)}</td><td>${urgPill(i)}</td><td class="hide-sm" style="font-size:13px;color:var(--ink2)">${esc(tx(TEAMS[i.tm].en,TEAMS[i.tm].ar))}</td></tr>`).join("") + `</tbody></table>`;
+  }
+  $("#v-priority").innerHTML = h;
+}
+
+function renderSummary(){
+  const t = L(), all = counts(ITEMS);
+  const rows = DOMAINS.map(d=>{ const its=ITEMS.filter(i=>i.d===d.n), c=counts(its), n=its.length;
+    return `<div class="srow" data-jump="${d.n}" tabindex="0"><b>${d.n}. ${esc(tx(d.en,d.ar))}</b><small>${c.M} ✓ · ${c.G} ! · ${c.U} ○</small><div class="bar"><i class="m" style="width:${c.M/n*100}%"></i><i class="g" style="width:${c.G/n*100}%"></i></div></div>`; }).join("");
+  const tbl = `<table class="stbl"><thead><tr><th>${t.domain}</th><th>${t.total}</th><th>${t.met}</th><th>${t.gap}</th><th>${t.unassessed}</th><th>${t.pct}</th></tr></thead><tbody>`+
+    DOMAINS.map(d=>{const its=ITEMS.filter(i=>i.d===d.n),c=counts(its);return `<tr><td>${d.n}. ${esc(tx(d.en,d.ar))}</td><td>${its.length}</td><td style="color:var(--met)">${c.M}</td><td style="color:var(--gap)">${c.G}</td><td>${c.U}</td><td>${Math.round((c.M+c.G)/its.length*100)}%</td></tr>`;}).join("")+
+    `<tr class="tot"><td>${t.total}</td><td>${ITEMS.length}</td><td style="color:var(--met)">${all.M}</td><td style="color:var(--gap)">${all.G}</td><td>${all.U}</td><td>${Math.round((all.M+all.G)/ITEMS.length*100)}%</td></tr></tbody></table>`;
+  const gaps = ITEMS.filter(i=>st(i.id)==="G"), mx = Math.max(1,...["H","M","L"].map(r=>gaps.filter(i=>i.r===r).length));
+  const rb = ["H","M","L"].map(r=>{const n=gaps.filter(i=>i.r===r).length;const col={H:"var(--hi)",M:"var(--md)",L:"var(--lo)"}[r];
+    return `<div class="rbar"><span>${t[r]}</span><div class="bar"><i style="width:${n/mx*100}%;background:${col}"></i></div><b>${n}</b></div>`;}).join("");
+  const assessed = all.M+all.G, comp = assessed ? Math.round(all.M/assessed*100) : 0;
+  $("#v-summary").innerHTML = `<h2 class="t">${t.tabSummary}</h2><p class="t">&nbsp;</p><div class="grid2">
+    <div class="panel"><h3>${t.sTitle}</h3><p class="sub">${t.sSub}</p>${rows}
+      <div class="legend"><span><i class="dot" style="background:var(--met)"></i>${t.met}</span><span><i class="dot" style="background:var(--gap)"></i>${t.gap}</span><span><i class="dot" style="background:var(--bg2);border:1px solid var(--line2)"></i>${t.unassessed}</span></div>
+      <div style="margin-top:20px;overflow-x:auto">${tbl}</div></div>
+    <div class="panel"><h3>${t.rTitle}</h3><p class="sub">${t.rSub}</p><div class="rbars">${rb}</div>
+      <div class="score"><b>${assessed?comp+"%":"—"}</b><div><div style="font-weight:600">${t.compliance}</div><div style="font-size:12.5px;color:var(--ink3)">${t.complianceSub}</div></div></div></div></div>`;
+}
+
+function renderStandards(){
+  const t = L();
+  const cards = STANDARDS.map(s=>`<div class="std ${s.primary?"primary":""}"><h4>${esc(s.n)}</h4><p>${esc(tx(s.en,s.ar))}</p>
+    ${s.url?`<a class="go" href="${s.url}" target="_blank" rel="noopener">${t.open} ${ICONS.ext}</a>`:`<span class="warnb">⚠ ${t.verify}</span>`}</div>`).join("");
+  const used = {};
+  ITEMS.forEach(i=>ctlTokens(i.s).forEach(x=>{ used[x.c]=(used[x.c]||0)+1; }));
+  const order = Object.keys(used).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const ctls = order.map(c=>`<button type="button" class="ctlrow" data-ctl="${esc(c)}"><code>${esc(c)}</code><span>${esc(ctlName(c))}</span><small>${t.items(used[c])}</small></button>`).join("");
+  $("#v-standards").innerHTML = `<h2 class="t">${t.stdTitle}</h2><p class="t">${t.stdSub}</p><div class="stds" style="margin-top:14px">${cards}</div>
+    <h2 class="t">${t.ctlTitle}</h2><p class="t">${t.ctlSub}</p><div class="ctls">${ctls}</div>`;
+}
+
+function renderGuide(){
+  const t = L();
+  $("#v-guide").innerHTML = `<h2 class="t">${t.tabGuide}</h2><p class="t">&nbsp;</p><div class="steps">
+    ${[1,2,3,4].map(n=>`<div class="step"><div class="no">${n}</div><h4>${t["g"+n+"t"]}</h4><p>${t["g"+n+"p"]}</p></div>`).join("")}</div>
+    <div class="note">💾 <span>${t.gNote}</span></div>
+    <h2 class="t">${t.keysT}</h2><div class="keys">
+      <div><kbd>/</kbd>${t.k1}</div><div><kbd>Esc</kbd>${t.k2}</div><div><kbd>←</kbd><kbd>→</kbd>${t.k3}</div><div><kbd>M</kbd><kbd>G</kbd><kbd>U</kbd>${t.k4}</div></div>`;
+}
+
+/* ---------- status change ---------- */
+function setStatus(id, s, opts={}){
+  const prev = st(id); if(prev===s && !opts.force) return;
+  S.status[id] = s; save();
+  const t = L();
+  const card = document.querySelector(`.card[data-id="${id}"]`);
+  const willHide = S.hide && s!=="U" && S.fs==="all" && S.view==="checklist";
+  const rerender = ()=>{ renderStats(); renderDomains(); renderFilters(); renderList(); if(S.view!=="checklist") renderView(); if(modalId===id) renderModal(); };
+  if(card && willHide && !opts.silent){ card.classList.add("leaving"); setTimeout(rerender, 380); } else rerender();
+  if(!opts.silent){
+    const msg = s==="M"?t.toastMet(id):s==="G"?t.toastGap(id):t.toastUn(id);
+    toast(msg, s==="M"?"var(--met)":s==="G"?"var(--gap)":"var(--un)", ()=>{ setStatus(id, prev, {silent:true}); setTimeout(()=>{ const c=document.querySelector(`.card[data-id="${id}"]`); if(c){c.classList.add("flash"); c.scrollIntoView({block:"center",behavior:"smooth"});} },60); });
+  }
+  if(counts(ITEMS).U===0 && prev==="U") confetti();
+}
+
+/* ---------- modal ---------- */
+let modalId = null, modalList = [];
+function openModal(id){
+  modalId = +id; document.getElementById("modal").style.width="";
+  modalList = S.view==="priority" ? rankedGaps().map(i=>i.id) : ITEMS.filter(matches).map(i=>i.id);
+  if(!modalList.includes(modalId)) modalList = ITEMS.map(i=>i.id);
+  renderModal();
+  const sc = $("#scrim"); sc.classList.add("open"); sc.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  setTimeout(()=>{ const b=$("#modal .x"); b&&b.focus(); }, 30);
+}
+function closeModal(){
+  const sc = $("#scrim"); sc.classList.remove("open"); sc.setAttribute("aria-hidden","true");
+  document.body.style.overflow = ""; modalId = null; hideTip();
+}
+function renderModal(){
+  if(modalId==null) return;
+  const i = byId[modalId], t = L(), s = st(i.id), d = DOMAINS[i.d-1];
+  const idx = modalList.indexOf(i.id);
+  const acts = parseActions(tx(i.a,i.aa)).map(a=>`<li><div>${gloss(a.main)}${a.sub.length?`<ul>${a.sub.map(x=>`<li>${gloss(x)}</li>`).join("")}</ul>`:""}</div></li>`).join("");
+  const ctls = ctlTokens(i.s).map(x=>`<a href="${x.url}" target="_blank" rel="noopener"><code>${esc(x.c)}</code><span style="flex:1">${esc(ctlName(x.c))}</span>${ICONS.ext}</a>`).join("");
+  $("#modal").innerHTML = `
+  <div class="mh">
+    <div class="row"><span class="qid" style="width:auto;height:30px;padding:0 10px">Q${pad(i.id)}</span>
+      <span class="pill">${d.n}. ${esc(tx(d.en,d.ar))}</span>
+      <button type="button" class="x" data-close aria-label="${t.close}">${ICONS.x}</button></div>
+    <h3 id="mTitle">${gloss(tx(i.q,i.qa))}</h3>
+  </div>
+  <div class="mb">
+    <div class="mgrid">
+      <div class="mbox"><small>${t.risk}</small><b>${riskPill(i.r)}</b></div>
+      <div class="mbox"><small>${t.urgency}</small><b>${urgPill(i)}</b></div>
+      <div class="mbox"><small>${t.team}</small><b>${esc(tx(TEAMS[i.tm].en,TEAMS[i.tm].ar))}</b></div>
+    </div>
+    <div><p class="lbl">${ICONS.info} ${t.why}</p><div class="whybox">${gloss(tx(i.w,i.wa))}</div></div>
+    <div><p class="lbl">🛠 ${t.actions}</p><ol class="acts">${acts}</ol></div>
+    <div><p class="lbl">📚 ${t.controls}</p><div style="font-family:var(--mono);font-size:12px;color:var(--ink3);margin-bottom:8px">${esc(i.s)}</div><div class="ctlist">${ctls}</div></div>
+    <div><p class="lbl">${ICONS.note} ${t.notes}</p><textarea id="noteBox" placeholder="${esc(t.notesPh)}">${esc(S.notes[i.id]||"")}</textarea></div>
+    <div class="mf">
+      <div class="status" role="group" aria-label="Status">
+        <button type="button" class="U" data-mset="U" aria-pressed="${s==="U"}">${ICONS.circle}${t.unassessed}</button>
+        <button type="button" class="M" data-mset="M" aria-pressed="${s==="M"}">${ICONS.check}${t.met}</button>
+        <button type="button" class="G" data-mset="G" aria-pressed="${s==="G"}">${ICONS.alert}${t.gap}</button>
+      </div>
+      <div class="navb">
+        <button type="button" class="more" data-mnav="-1" ${idx<=0?"disabled style='opacity:.4'":""}>${S.lang==="ar"?ICONS.r:ICONS.l}${t.prev}</button>
+        <span style="align-self:center;font-family:var(--mono);font-size:12px;color:var(--ink3)">${idx+1}/${modalList.length}</span>
+        <button type="button" class="more" data-mnav="1" ${idx>=modalList.length-1?"disabled style='opacity:.4'":""}>${t.next}${S.lang==="ar"?ICONS.l:ICONS.r}</button>
+      </div>
+    </div>
+  </div>`;
+  $("#modal").setAttribute("aria-labelledby","mTitle");
+  $("#noteBox").addEventListener("input", e=>{ S.notes[i.id]=e.target.value; save(); });
+  $("#noteBox").addEventListener("change", ()=>{ if(S.view==="checklist") renderList(); });
+}
+function modalNav(dir){
+  const idx = modalList.indexOf(modalId) + dir;
+  if(idx>=0 && idx<modalList.length){ modalId = modalList[idx]; renderModal(); $("#modal").scrollTop = 0; }
+}
+
+/* ---------- confirm dialog ---------- */
+function confirmReset(){
+  const t = L();
+  modalId = null;
+  $("#modal").innerHTML = `<div class="mb" style="padding:28px;text-align:center"><div style="font-size:40px">⚠️</div><h3 style="margin:4px 0">${t.resetT}</h3><p style="color:var(--ink2);margin:0 0 10px">${t.resetP}</p>
+    <div style="display:flex;gap:10px;justify-content:center"><button type="button" class="tbtn" data-close>${t.cancel}</button><button type="button" class="tbtn" id="doReset" style="background:var(--gap);color:#fff;border-color:var(--gap)">${t.resetYes}</button></div></div>`;
+  $("#modal").style.width = "min(440px,100%)";
+  const sc = $("#scrim"); sc.classList.add("open"); sc.setAttribute("aria-hidden","false");
+  $("#doReset").onclick = ()=>{ S.status={}; S.notes={}; S.fs=S.fr=S.fu="all"; S.dom=0; S.ctl=null; S.hide=true; $("#q").value=""; save(); closeModal(); renderAll(); toast(t.resetDone,"var(--acc)"); };
+}
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip"); let tipEl = null;
+function showTip(el){
+  tipEl = el;
+  tip.innerHTML = (el.dataset.tt?`<b>${esc(el.dataset.tt)}</b>`:"") + esc(el.dataset.tb||"") + (el.dataset.th?`<span class="hint">${esc(el.dataset.th)}</span>`:"");
+  tip.classList.add("on");
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = r.left + r.width/2 - tw/2; x = Math.max(10, Math.min(x, innerWidth - tw - 10));
+  let y = r.top - th - 10; if(y < 8) y = r.bottom + 10;
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+function hideTip(){ tip.classList.remove("on"); tipEl = null; }
+function tipTarget(e){ return e.target.closest && e.target.closest("[data-tb],[data-tipk]"); }
+document.addEventListener("mouseover", e=>{ const el = tipTarget(e); if(el && el!==tipEl){ if(el.dataset.tipk){ el.dataset.tb = L()[el.dataset.tipk]; } showTip(el); } else if(!el && tipEl) hideTip(); });
+document.addEventListener("focusin", e=>{ const el = tipTarget(e); if(el){ if(el.dataset.tipk) el.dataset.tb = L()[el.dataset.tipk]; showTip(el); } });
+document.addEventListener("focusout", hideTip);
+addEventListener("scroll", hideTip, {passive:true});
+
+/* ---------- toast & confetti ---------- */
+function toast(msg, color, undo){
+  const el = document.createElement("div"); el.className = "toast";
+  el.innerHTML = `<span class="i" style="background:${color}"></span><span>${esc(msg)}</span>`;
+  if(undo){ const b = document.createElement("button"); b.type="button"; b.textContent = L().undo; b.onclick = ()=>{ undo(); el.remove(); }; el.appendChild(b); }
+  const box = $("#toasts"); while(box.children.length>1) box.firstChild.remove();
+  box.appendChild(el); setTimeout(()=>el.remove(), 3800);
+}
+function confetti(){
+  const c = document.createElement("div"); c.className = "confetti";
+  const cols = ["#22D3EE","#818CF8","#34D399","#FBBF24","#FB7185"];
+  for(let k=0;k<90;k++){ const i=document.createElement("i"); i.style.left=Math.random()*100+"%"; i.style.background=cols[k%5]; i.style.animationDelay=Math.random()*.6+"s"; i.style.transform=`rotate(${Math.random()*360}deg)`; c.appendChild(i); }
+  document.body.appendChild(c); setTimeout(()=>c.remove(), 3600);
+  toast(L().allDone, "var(--met)");
+}
+
+/* ---------- export ---------- */
+function exportCSV(){
+  const t = L();
+  const head = ["ID",t.domain,t.question,t.actions,t.controls,t.risk,t.urgency,t.why,t.team,t.fStatus,t.notes,t.rank];
+  const ranks = Object.fromEntries(rankedGaps().map((i,k)=>[i.id,k+1]));
+  const stl = {U:t.unassessed,M:t.met,G:t.gap};
+  const rows = ITEMS.map(i=>[i.id, i.d+". "+tx(DOMAINS[i.d-1].en,DOMAINS[i.d-1].ar), tx(i.q,i.qa), tx(i.a,i.aa), i.s, t[i.r], `${t[i.u]} (${t[i.t]})`, tx(i.w,i.wa), tx(TEAMS[i.tm].en,TEAMS[i.tm].ar), stl[st(i.id)], S.notes[i.id]||"", ranks[i.id]||""]);
+  const csv = "﻿" + [head].concat(rows).map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download = `university-cyber-audit-${S.lang}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  toast(t.exported, "var(--acc)");
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const el = e.target.closest("button,[data-open],[data-jump],a,.switch,[data-sel]"); if(!el) return;
+  if(el.closest(".scrim") && e.target === $("#scrim")) return;
+  const d = el.dataset;
+  if(d.lang){ S.lang = d.lang; save(); renderAll(); if(modalId!=null) renderModal(); return; }
+  if(d.set){ const id = +el.closest(".card").dataset.id; setStatus(id, d.set); return; }
+  if(d.mset){ setStatus(modalId, d.mset); return; }
+  if(d.mnav){ modalNav(+d.mnav); return; }
+  if(d.close!==undefined){ closeModal(); return; }
+  if(d.open){ openModal(d.open); return; }
+  if(d.view){ S.view = d.view; save(); renderView(); return; }
+  if(d.goview){ S.view = d.goview; save(); renderView(); return; }
+  if(d.dom){ S.dom = S.dom===+d.dom ? 0 : +d.dom; save(); renderDomains(); renderFilters(); renderList(); return; }
+  if(d.jump){ S.view="checklist"; S.dom=+d.jump; save(); renderAll(); scrollTo({top:$("#nav").offsetTop-70,behavior:"smooth"}); return; }
+  if(d.toggle){ S.closed[d.toggle] = !S.closed[d.toggle]; save(); renderList(); return; }
+  if(d.kpi){ S.view="checklist"; S.dom=0; S.fr="all"; S.fu="all"; if(d.kpi==="HG"){S.fs="G";S.fr="H";} else S.fs=d.kpi; save(); renderAll(); scrollTo({top:$("#nav").offsetTop-70,behavior:"smooth"}); return; }
+  if(d.ctl){ S.ctl=d.ctl; S.view="checklist"; S.dom=0; S.fs="all"; S.hide=false; $("#q").value=""; renderAll(); scrollTo({top:$("#nav").offsetTop-70,behavior:"smooth"}); return; }
+  if(el.id==="showHidden"){ S.hide=false; save(); renderFilters(); renderList(); return; }
+  if(el.id==="clearCtl"){ S.ctl=null; renderFilters(); renderList(); return; }
+  if(el.id==="hideSw"){ S.hide=!S.hide; save(); renderFilters(); renderList(); return; }
+  if(el.id==="clearF"){ S.fs=S.fr=S.fu="all"; S.dom=0; S.ctl=null; $("#q").value=""; save(); renderDomains(); renderFilters(); renderList(); return; }
+  if(el.id==="themeBtn"){ S.theme = S.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=S.theme; save(); applyLang(); return; }
+  if(el.id==="exportBtn"){ exportCSV(); return; }
+  if(el.id==="printBtn"){ S.hide=false; renderList(); setTimeout(()=>print(),50); return; }
+  if(el.id==="resetBtn"){ confirmReset(); return; }
+  const seg = el.closest(".seg");
+  if(seg && d.v){ const k={fStatus:"fs",fRisk:"fr",fUrg:"fu"}[seg.id]; S[k]=d.v; save(); renderFilters(); renderList(); return; }
+});
+$("#scrim").addEventListener("click", e=>{ if(e.target.id==="scrim") closeModal(); });
+$("#q").addEventListener("input", ()=>{ renderFilters(); renderList(); });
+$("#hideSw").addEventListener("keydown", e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); $("#hideSw").click(); } });
+document.addEventListener("keydown", e=>{
+  const open = $("#scrim").classList.contains("open");
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==="Escape" && open){ closeModal(); return; }
+  if(open && modalId!=null && !typing){
+    const rtl = S.lang==="ar";
+    if(e.key==="ArrowRight"){ modalNav(rtl?-1:1); e.preventDefault(); }
+    if(e.key==="ArrowLeft"){ modalNav(rtl?1:-1); e.preventDefault(); }
+    const k = e.key.toLowerCase(); if(k==="m"||k==="g"||k==="u"){ setStatus(modalId, k.toUpperCase()); }
+    return;
+  }
+  if(e.key==="/" && !typing && !open){ e.preventDefault(); if(S.view!=="checklist"){S.view="checklist";renderView();} $("#q").focus(); }
+  if(e.key==="Enter" && document.activeElement.matches("tr.row,.srow")) document.activeElement.click();
+});
+
+document.documentElement.dataset.theme = S.theme;
+renderAll();
+})();
+</script>
+</body>
+</html>
